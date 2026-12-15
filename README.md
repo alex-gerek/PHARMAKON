@@ -25,6 +25,16 @@
 </p>
 
 <p align="center">
+  <img src="assets/screenshots/console.jpg" width="900" alt="PHARMAKON 3.3 console: Demo 1 (Bronze Psalter) processed, raw audio and PHARMAKON master on two live oscilloscopes">
+</p>
+<p align="center"><sub>Demo 1 (Bronze Psalter) after one click: raw AI audio (red) against the PHARMAKON master (green), with the measured diagnosis under each screen.</sub></p>
+
+<p align="center">
+  <img src="assets/screenshots/mastering_certificate.png" width="720" alt="PHARMAKON Mastering Certificate for the Bronze Psalter demo: true-peak, loudness, antidote bands, diagnosis, track map and spectrum">
+</p>
+<p align="center"><sub>The Mastering Certificate exported for the same demo: every line is a measurement on this file, before and after.</sub></p>
+
+<p align="center">
   <img src="https://raw.githubusercontent.com/alex-gerek/PHARMAKON/240ff270b0080f9c997357a04352826fd6f40459/assets/badges/badge_version_3.svg" alt="Version 3.3.2">
   <img src="assets/badges/badge_track_map.svg" alt="Track Map">
   <img src="assets/badges/badge_sub_sync.svg" alt="Sub-Sync">

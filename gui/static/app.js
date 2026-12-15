@@ -4021,8 +4021,11 @@ function renderAutoSyncBadge(st) {
   const txt = document.getElementById('autoSyncText');
   if (!badge || !txt || !st) return;
 
-  const ver = st.local_version || '3.2.0';
+  const ver = st.local_version || '3.3.2';
   badge.classList.remove('offline', 'update-ready', 'signature-invalid');
+  // Header tag shows major.minor of the running version (it was a fixed string and fell behind)
+  const tag = document.getElementById('headerVersionTag');
+  if (tag && st.local_version) tag.innerText = st.local_version.split('.').slice(0, 2).join('.');
 
   if (st.state === 'updated') {
     badge.classList.add('update-ready');
