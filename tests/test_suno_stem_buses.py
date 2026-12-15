@@ -104,3 +104,15 @@ def test_split_keeps_the_kick_in_drums(tmp_path):
     corr = lambda a, c: float(np.dot(a, c) / (np.linalg.norm(a) * np.linalg.norm(c) + 1e-12))
     assert corr(d, kick) > 0.7 and corr(d, kick) > corr(d, bass)
     assert corr(b, bass) > 0.7 and corr(b, bass) > corr(b, kick)
+
+
+def test_load_stem_buses_empty_is_a_clear_error():
+    import pytest
+    import remaster_engine as re_eng
+    with pytest.raises(ValueError, match="No stems"):
+        re_eng.load_stem_buses({"vocals": [], "drums": [], "bass": [], "other": []})
+
+
+def test_empty_stems_folder_returns_none(tmp_path):
+    import remaster_engine as re_eng
+    assert re_eng.process_stems_folder(str(tmp_path), open_folder=False) == (None, None)

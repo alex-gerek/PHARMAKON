@@ -261,6 +261,8 @@ def load_stem_buses(groups):
             elif fs != sr:
                 raise ValueError(f"Stem sample rates differ: {os.path.basename(p)} is {fs} Hz, others {sr} Hz")
             loaded.setdefault(bus, []).append(ensure_stereo(y))
+    if not loaded:
+        raise ValueError("No stems to load: every bus is empty")
     n = min(len(y) for ys in loaded.values() for y in ys)
     buses = {}
     for bus in groups:
