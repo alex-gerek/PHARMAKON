@@ -35,6 +35,11 @@
 <p align="center"><sub>The Mastering Certificate exported for the same demo: every line is a measurement on this file, before and after.</sub></p>
 
 <p align="center">
+  <img src="assets/screenshots/report_window.jpg" width="720" alt="PHARMAKON report window inside the app for the Bronze Psalter demo: metrics, source diagnosis, treatment, track intelligence map, band balance and RTA spectrum">
+</p>
+<p align="center"><sub>The same report inside the app (MASTERING REPORT button): diagnosis, treatment, track map and spectrum, with PNG export and the full HTML report one click away.</sub></p>
+
+<p align="center">
   <img src="https://raw.githubusercontent.com/alex-gerek/PHARMAKON/240ff270b0080f9c997357a04352826fd6f40459/assets/badges/badge_version_3.svg" alt="Version 3.3.2">
   <img src="assets/badges/badge_track_map.svg" alt="Track Map">
   <img src="assets/badges/badge_sub_sync.svg" alt="Sub-Sync">
