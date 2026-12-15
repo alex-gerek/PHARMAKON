@@ -222,3 +222,24 @@ def test_18_ed25519_manifest_cryptographic_verification():
     # 4. Tamper signature bytes -> verification MUST fail
     invalid_sig = auto_updater.verify_manifest_signature(manifest, sig_b64[:-4] + "AAAA", pubkey_b64)
     assert invalid_sig is False
+
+
+def test_19_origin_null_is_rejected():
+    r = client.get("/api/presets", headers={**AUTH_HEADERS, "Origin": "null"})
+    assert r.status_code == 403
+
+
+def test_20_token_in_query_string_is_not_accepted():
+    r = client.get(f"/api/presets?token={SESSION_TOKEN}")
+    assert r.status_code == 401
+
+
+def test_21_shutdown_requires_token():
+    # Only the unauthenticated call is exercised: an authenticated one would exit the test process
+    assert client.post("/api/shutdown").status_code == 401
+    assert client.post("/api/shutdown", headers={"X-Session-Token": "wrong"}).status_code == 401
+
+
+def test_22_non_ascii_token_is_401_not_500():
+    r = client.get("/api/presets", headers={"X-Session-Token": "\u00e9t\u00e9".encode("latin-1")})
+    assert r.status_code == 401

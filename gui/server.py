@@ -37,6 +37,9 @@ import uvicorn
 SESSION_TOKEN = os.environ.get("PHARMAKON_SESSION_TOKEN") or secrets.token_hex(32)
 TOKEN_FILE = PROJECT_DIR / ".session_token"
 try:
+    # Tests import this module too: they must not overwrite the token of a running console
+    if "pytest" in sys.modules:
+        raise RuntimeError("test run: token file left alone")
     TOKEN_FILE.write_text(SESSION_TOKEN, encoding="utf-8")
     if sys.platform != "win32":
         os.chmod(TOKEN_FILE, 0o600)
@@ -47,7 +50,7 @@ ALLOWED_HOSTS = {
     "127.0.0.1:7860", "localhost:7860", "127.0.0.1", "localhost", "testserver"
 }
 ALLOWED_ORIGINS = {
-    "http://127.0.0.1:7860", "http://localhost:7860", "http://testserver", "null"
+    "http://127.0.0.1:7860", "http://localhost:7860", "http://testserver"
 }
 ALLOWED_AUDIO_EXTENSIONS = {".wav", ".mp3", ".flac", ".ogg", ".aiff", ".aif"}
 ALLOWED_UPLOAD_EXTS = {".wav", ".mp3", ".flac", ".ogg", ".zip", ".aiff", ".aif"}
@@ -86,14 +89,16 @@ async def security_hardening_middleware(request: Request, call_next):
     path = request.url.path
     if path.startswith("/api/"):
         # Exempt public bootstrap & launcher probes
-        exempt_paths = {"/api/session-token", "/api/system-info", "/api/demos", "/api/shutdown"}
+        # (/api/shutdown is not exempt: the launcher reads the token from .session_token)
+        exempt_paths = {"/api/session-token", "/api/system-info", "/api/demos"}
         if path not in exempt_paths:
+            # Header or cookie only: a token in the URL ends up in logs and browser history
             req_token = (
                 request.headers.get("X-Session-Token")
                 or request.cookies.get("pharmakon_session_token")
-                or request.query_params.get("token")
+                or ""
             )
-            if not req_token or req_token != SESSION_TOKEN:
+            if not req_token or not secrets.compare_digest(req_token.encode("utf-8"), SESSION_TOKEN.encode("utf-8")):
                 return JSONResponse(
                     status_code=401,
                     content={"detail": "Unauthorized: invalid or missing session token"}

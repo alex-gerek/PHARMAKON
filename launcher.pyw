@@ -31,7 +31,12 @@ def is_server_running():
 
 def stop_server():
     try:
-        req = urllib.request.Request(f"{URL}/api/shutdown", method="POST")
+        try:
+            token = (PROJECT_DIR / ".session_token").read_text(encoding="utf-8").strip()
+        except Exception:
+            token = ""
+        req = urllib.request.Request(f"{URL}/api/shutdown", method="POST",
+                                     headers={"X-Session-Token": token})
         with urllib.request.urlopen(req, timeout=2) as res:
             return res.getcode() == 200
     except Exception:
