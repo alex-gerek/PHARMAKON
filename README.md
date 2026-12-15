@@ -57,7 +57,7 @@ Deep architectural and operational documentation for producers, audio engineers,
 ## 1. Why PHARMAKON: The Anatomy of "AI Poison"
 
 > 📺 **Official Studio Walkthrough (A/B & Delta Tests):**  
-> [**Watch Video on X: Treating Generative Audio: Pure Mathematical DSP | PHARMAKON 2.0**](https://x.com/LexGerek/status/2116217723654955252?a=MI6yI7pf75A6ecEz4HM&s=20)
+> [**Watch Video on X: Treating Generative Audio: Pure Mathematical DSP**](https://x.com/LexGerek/status/2116217723654955252?a=MI6yI7pf75A6ecEz4HM&s=20) *(recorded with PHARMAKON 2.0; the current version is 3.3.2)*
 
 > **Pharmakon** *(Ancient Greek: φάρμακον)* — an ancient philosophical paradox denoting simultaneously **poison**, **remedy**, and **antidote**.
 
@@ -75,7 +75,7 @@ Generative audio models (**Suno v3/v3.5/v4**, **Udio 1.5**, Stable Audio) have r
 5. **Inter-Sample Peak (ISP) True-Peak Clipping:**  
    AI services normalize audio directly to 0 dBFS. During digital-to-analog conversion (DAC) and lossy streaming transcoding (Spotify, Apple Music, YouTube), severe inter-sample overshoots (+1.5 dBFS or higher) destroy fidelity.
 
-**PHARMAKON 2.0 is a dedicated analog-digital resuscitation console.**  
+**PHARMAKON is a dedicated analog-digital resuscitation console.**  
 Fusing **Abbey Road 1974** analog tape warmth with **Blade Runner 2049** telemetry, it surgically extracts digital venom, resynthesizes lost acoustic silk, and bonds the master using pure mathematical DSP.
 
 ---
@@ -211,11 +211,11 @@ Repair isolated defects (such as a screeched AI vocal note at 0:45) without alte
 
 ## 7. Stem Separation: Built-In Fast DSP vs Dedicated AI Splitters (Demucs / UVR5)
 
-PHARMAKON 2.0 provides two streamlined workflows for stem mastering:
+PHARMAKON provides two streamlined workflows for stem mastering:
 
 ### 1. Autonomous Built-In Splitter (`🧬 SPLIT & STEM MASTER` button):
-* **Technology:** Proprietary lightweight pure SciPy mathematical DSP (STFT Harmonic-Percussive Source Separation with Wiener soft masks and stereo coherence filtering).
-* **Advantages:** Zero downloads, 0 MB disk footprint, no PyTorch or GPU required, runs in seconds on any laptop CPU. Instantly isolates Drums transients, True-Mono Bass, Center Vocals, and Stereo Other.
+* **Technology:** Proprietary lightweight pure SciPy mathematical DSP (STFT Harmonic-Percussive Source Separation with Wiener soft masks and stereo coherence filtering). Since 3.3.1 a kick gate moves the kick from Bass to Drums; since 3.3.2 bass notes that start on a kick stay in Bass (see the release notes for the measurements against Suno stems).
+* **Advantages:** Zero downloads, no PyTorch or GPU required, runs on any laptop CPU. Isolates Drums transients, True-Mono Bass, Center Vocals, and Stereo Other.
 * **Acoustic Limitation:** Pure spectral math cannot distinguish human vocal formants from heavily distorted lead guitars centered in the exact same mid-range.
 
 ### 2. High-Precision Studio Vocal Extraction (Recommended Open-Source AI Tools):
@@ -245,7 +245,7 @@ If your production demands surgically isolated acapellas free of centered guitar
 > **No Python, no command-line, no compilers, no external libraries required.**
 
 1. **Download & Extract:**  
-   Download **[PHARMAKON_v2.0.3_Windows_Portable.zip](https://github.com/alex-gerek/PHARMAKON/releases/download/v2.0.3/PHARMAKON_v2.0.3_Windows_Portable.zip)** (169 MB).  
+   Download **[PHARMAKON_v3.3.2_Windows_Portable.zip](https://github.com/alex-gerek/PHARMAKON/releases/download/v3.3.2/PHARMAKON_v3.3.2_Windows_Portable.zip)** (80 MB). All versions are on the [Releases page](https://github.com/alex-gerek/PHARMAKON/releases); the frozen 2.0 line stays available as v2.0.3.  
    > *Important:* Right-click the downloaded `.zip` file and select **"Extract All..."** into a folder of your choice (e.g. `Downloads`, `Desktop`, or `C:\PHARMAKON`). Running directly from inside an unextracted zip runs in a temporary cache.
 
 2. **Choose your installation method:**
@@ -253,22 +253,22 @@ If your production demands surgically isolated acapellas free of centered guitar
    * **Method A: Graphical Setup Wizard (`Install_PHARMAKON.bat`)**  
      Double-click **`Install_PHARMAKON.bat`**.  
      - A dark-themed graphical installer opens.
-     - **Destination Folder:** Select where to install (default: `%LOCALAPPDATA%\Programs\PHARMAKON 2.0`, or browse to any custom folder on `C:`, `D:`, etc.).
+     - **Destination Folder:** Select where to install (default: a `PHARMAKON` folder under `%LOCALAPPDATA%\Programs`, or browse to any custom folder on `C:`, `D:`, etc.).
      - **Desktop Shortcut:** Automatically creates a high-resolution Desktop shortcut with the custom studio gold icon.
-     - **Start Menu:** Adds PHARMAKON 2.0 to your Windows Start Menu.
+     - **Start Menu:** Adds PHARMAKON to your Windows Start Menu.
      - Click **INSTALL PHARMAKON** - setup completes in under 3 seconds with zero admin prompts.
 
    * **Method B: Instant Desktop Shortcut (`Create_Desktop_Shortcut.bat`)**  
      If you prefer keeping the extracted folder right where it is (or on an external SSD/USB drive):  
      - Double-click **`Create_Desktop_Shortcut.bat`**.  
-     - Instantly generates the `PHARMAKON 2.0` shortcut on your Windows Desktop pointing directly to this directory.
+     - Instantly generates a PHARMAKON shortcut on your Windows Desktop pointing directly to this directory.
 
    * **Method C: Direct Standalone Launch**  
      - Double-click **`Start_Pharmakon.bat`** (or `Pharmakon.exe`).  
      - To cleanly stop the background engine when finished, double-click **`Stop_Pharmakon.bat`**.
 
 3. **🔄 Smart Online Auto-Update (`AUTO-SYNC`):**  
-   - On launch (or when clicking the header **`AUTO-SYNC v2.0.3`** status pill), PHARMAKON checks GitHub `VERSION.json` for verified DSP & UI patches, syntax-validates them atomically into `_live_patches/`, and hot-mounts updates on the fly.  
+   - On launch (or when clicking the header **`AUTO-SYNC v3.3.2`** status pill, which shows your installed version), PHARMAKON checks the Ed25519-signed GitHub `VERSION.json` for verified DSP & UI patches, syntax-validates them atomically into `_live_patches/`, and hot-mounts updates on the fly.  
    - **100% Offline Ready:** Remains completely standalone and functional with zero internet connection.
 
 ---
@@ -310,6 +310,9 @@ Pharmakon_GUI.bat
 *(Or run in terminal: `python gui/server.py`)*
 
 Open your browser at: 👉 **`http://127.0.0.1:7860`**
+
+#### macOS / Linux
+There is no packaged build for macOS or Linux yet. From the cloned source you can try `./run_mac_linux.sh` (Python 3.9+); this path is not tested on every release, so please report what you find in Issues.
 
 #### 4. Run DSP regression & benchmark suites
 ```bash

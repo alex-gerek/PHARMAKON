@@ -1,5 +1,5 @@
 ========================================================================
-   PHARMAKON 3.0 (v3.0.0) // Neural Audio Antidote & Stem Mastering Console
+   PHARMAKON 3.3 (v3.3.2) // Neural Audio Antidote & Stem Mastering Console
    Portable & Self-Contained Distribution for Windows x64
    Open-Source MIT License (c) 2026 Lex Gerek | Lazuli Pictures
 ========================================================================
@@ -20,7 +20,13 @@ OPTION B: 100% PORTABLE / IN-PLACE (RUN FROM ANY FOLDER OR USB DRIVE)
    http://127.0.0.1:7860
 5. To gracefully stop the engine, double-click "Stop_Pharmakon.bat".
 
-WHAT'S NEW IN PHARMAKON 3.0 (v3.0.0):
+WHAT'S NEW SINCE 3.0:
+------------------------------------------------------------------------
+- 3.2: Clean Chain default sound profile (Classic 3.1 still selectable).
+- 3.3.0 - 3.3.2: measured Track Map, kick moved from Bass to Drums in the
+  built-in split, bass notes stay in Bass. Details: RELEASE_NOTES_3.*.md.
+
+WHAT CAME WITH PHARMAKON 3.0 (v3.0.0):
 ------------------------------------------------------------------------
 - LIMITER-AWARE TRANSIENT-GUARDED SUB-SYNC:
   Local Guard per-kick phase alignment with Virtual Micro-Limiter cost
