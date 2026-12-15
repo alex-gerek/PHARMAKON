@@ -311,6 +311,9 @@ Start_Pharmakon.bat
 
 Open your browser at: 👉 **`http://127.0.0.1:7860`**
 
+#### Demo audio
+The repository keeps only the five demo files the app offers (`demo_audio/`, about 15 MB). The Bronze Psalter stems and the original stem downloads are in [`demo-sources.zip`](https://github.com/alex-gerek/PHARMAKON/releases/download/demo-sources/demo-sources.zip) (31 MB, [release page](https://github.com/alex-gerek/PHARMAKON/releases/tag/demo-sources)); unzip it into the repository root to restore them.
+
 #### macOS / Linux
 There is no packaged build for macOS or Linux yet. From the cloned source you can try `./scripts/run_mac_linux.sh` (Python 3.9+; it runs the command-line engine); this path is not tested on every release, so please report what you find in Issues.
 

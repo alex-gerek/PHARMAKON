@@ -53,6 +53,9 @@ PHARMAKON_*.zip
 demo_audio/controlled_guard_experiment/
 demo_audio/phase_test/
 demo_audio/synthetic_pop_song_demo.wav
+# Demo sources live in the GitHub release "demo-sources" (demo-sources.zip), not in git
+demo_audio/bronze_psalter/Bronze_Psalter_Demo_Stems/
+demo_audio/**/*STEMS.zip
 _ab_listening/
 research/**/real_tracks_test/
 
