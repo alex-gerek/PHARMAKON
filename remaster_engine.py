@@ -744,6 +744,24 @@ def _upsampled_abs_max(x, k, block_s=10.0, pad=1024):
     return out
 
 
+def _upsampled_peak(x, k, block_s=10.0, pad=1024):
+    """max(|resample_poly(x, k, 1)|) over all samples and channels: the same number as
+    np.max(_upsampled_abs_max(x, k)), but keeps only one block's k-X copy in memory
+    instead of an n*k envelope (a 15-min track: ~1.4 GB less)."""
+    x = np.asarray(x)
+    if x.ndim == 1:
+        x = x[:, None]
+    n = len(x)
+    peak = 0.0
+    blk = max(1, int(block_s * 48000))
+    for a in range(0, n, blk):
+        b = min(n, a + blk)
+        lo, hi = max(0, a - pad), min(n, b + pad)
+        up = signal.resample_poly(x[lo:hi], k, 1, axis=0)
+        peak = max(peak, float(np.max(np.abs(up[(a - lo) * k:(b - lo) * k]))))
+    return peak
+
+
 def _tp_envelope_runs(x, mask, env, k=PRECISE_VERIFY_OVERSAMPLE, pad=256):
     """Recomputes `env` at k X only on the runs where `mask` is True (in place)."""
     idx = np.flatnonzero(mask)
@@ -917,7 +935,7 @@ def _true_peak_limiter_block(audio, sr, target_ceiling_db=-0.3, oversample=4, le
 
     # Measure final true peak
     if lean:
-        actual_tp = float(np.max(_upsampled_abs_max(limited_1x, 4)))
+        actual_tp = _upsampled_peak(limited_1x, 4)
     else:
         res_l = signal.resample_poly(limited_1x[:, 0], 4, 1)
         res_r = signal.resample_poly(limited_1x[:, 1], 4, 1)
@@ -1058,10 +1076,9 @@ def enhance_drum_transients(drums, sr, punch_factor=1.0):
 def measure_true_peak_per_channel(audio: np.ndarray) -> tuple:
     """Measures 4x Polyphase True-Peak per channel (L, R, and max) in dBFS."""
     st = ensure_stereo(audio)
-    res_l = signal.resample_poly(st[:, 0], 4, 1)
-    res_r = signal.resample_poly(st[:, 1], 4, 1)
-    tp_l = float(20.0 * np.log10(max(1e-12, np.max(np.abs(res_l)))))
-    tp_r = float(20.0 * np.log10(max(1e-12, np.max(np.abs(res_r)))))
+    # Blocked: no full-length 4x float64 copy per channel (that was ~2.5 GB on a 15-min track)
+    tp_l = float(20.0 * np.log10(max(1e-12, _upsampled_peak(st[:, 0], 4))))
+    tp_r = float(20.0 * np.log10(max(1e-12, _upsampled_peak(st[:, 1], 4))))
     return round(tp_l, 2), round(tp_r, 2), round(max(tp_l, tp_r), 2)
 
 
@@ -1197,8 +1214,8 @@ def calc_audio_metrics(orig, proc, sr, params=None):
     # True-Peak (full-file 4x polyphase ITU-R BS.1770-5 check)
     # 4X true peak measured block-wise: same reading, without two full-length float64 4X copies
     # of the track (2.9 GB on a 3.5 min track, DEV note 43)
-    true_peak_orig_db = float(20.0 * np.log10(max(1e-9, float(np.max(_upsampled_abs_max(orig, 4))))))
-    true_peak_proc_db = float(20.0 * np.log10(max(1e-9, float(np.max(_upsampled_abs_max(proc, 4))))))
+    true_peak_orig_db = float(20.0 * np.log10(max(1e-9, _upsampled_peak(orig, 4))))
+    true_peak_proc_db = float(20.0 * np.log10(max(1e-9, _upsampled_peak(proc, 4))))
 
     # Integrated LUFS loudness
     lufs_orig = calc_integrated_lufs(orig, sr)
