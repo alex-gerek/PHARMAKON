@@ -52,12 +52,15 @@ def test_patch_signed_by_release_key_is_mounted(tmp_path, monkeypatch):
     key = ed25519.Ed25519PrivateKey.generate()
     patch = _make_patch(tmp_path, sign_with=key)
     _wire(monkeypatch, patch, _pub_b64(key))
-    saved = sys.modules.get("remaster_engine")
-    try:
-        assert auto_updater.activate_live_patches() is True
-        assert getattr(sys.modules["remaster_engine"], "MARKER", None) == "patched"
-    finally:
-        if saved is not None:
-            sys.modules["remaster_engine"] = saved
-        else:
-            sys.modules.pop("remaster_engine", None)
+    # Mounting rebinds remaster_engine in sys.modules and on gui.server / __main__:
+    # register the originals so monkeypatch puts them back for the tests that follow.
+    if "remaster_engine" in sys.modules:
+        monkeypatch.setitem(sys.modules, "remaster_engine", sys.modules["remaster_engine"])
+    else:
+        monkeypatch.delitem(sys.modules, "remaster_engine", raising=False)
+    for mod_key in ("gui.server", "__main__"):
+        m = sys.modules.get(mod_key)
+        if m is not None and hasattr(m, "remaster_engine"):
+            monkeypatch.setattr(m, "remaster_engine", m.remaster_engine)
+    assert auto_updater.activate_live_patches() is True
+    assert getattr(sys.modules["remaster_engine"], "MARKER", None) == "patched"
