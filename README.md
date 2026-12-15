@@ -30,14 +30,9 @@
 <p align="center"><sub>Demo 1 (Bronze Psalter) after one click: raw AI audio (red) against the PHARMAKON master (green), with the measured diagnosis under each screen.</sub></p>
 
 <p align="center">
-  <img src="assets/screenshots/mastering_certificate.png" width="720" alt="PHARMAKON Mastering Certificate for the Bronze Psalter demo: true-peak, loudness, antidote bands, diagnosis, track map and spectrum">
-</p>
-<p align="center"><sub>The Mastering Certificate exported for the same demo: every line is a measurement on this file, before and after.</sub></p>
-
-<p align="center">
   <img src="assets/screenshots/report_window.jpg" width="720" alt="PHARMAKON report window inside the app for the Bronze Psalter demo: metrics, source diagnosis, treatment, track intelligence map, band balance and RTA spectrum">
 </p>
-<p align="center"><sub>The same report inside the app (MASTERING REPORT button): diagnosis, treatment, track map and spectrum, with PNG export and the full HTML report one click away.</sub></p>
+<p align="center"><sub>The report for the same demo inside the app (MASTERING REPORT button): diagnosis, treatment, track map and spectrum, with PNG export and the full HTML report one click away.</sub></p>
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/alex-gerek/PHARMAKON/240ff270b0080f9c997357a04352826fd6f40459/assets/badges/badge_version_3.svg" alt="Version 3.3.2">
@@ -251,6 +246,11 @@ If your production demands surgically isolated acapellas free of centered guitar
 3. **⬇ DOWNLOAD MASTER (.WAV):** Exports header-verified 24-bit `PCM_24` studio master WAV files with custom destination folder selection.
 4. **⚡ DELTA POISON (.WAV):** Exports the isolated null-difference artifact residue (`Raw - Master`) in verified 24-bit `PCM_24` WAV format.
 5. **📦 DOWNLOAD STEMS (.ZIP):** Packages all 4 separated or processed 24-bit `PCM_24` stems into a lossless studio archive.
+
+<p align="center">
+  <img src="assets/screenshots/mastering_certificate.png" width="720" alt="PHARMAKON Mastering Certificate PNG card for the Bronze Psalter demo: true-peak, loudness, antidote bands, diagnosis, track map and spectrum">
+</p>
+<p align="center"><sub>The PNG card from EXPORT PNG CARD for Demo 1 (Bronze Psalter): every line is a measurement on this file, before and after.</sub></p>
 
 ---
 
