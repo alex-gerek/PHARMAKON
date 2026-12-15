@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title PHARMAKON 2.0 - Audio Antidote and Mastering DSP
+title PHARMAKON - Audio Antidote and Mastering DSP
 color 0E
 
 echo ========================================================
@@ -10,9 +10,9 @@ echo                  Author: Lex Gerek
 echo ========================================================
 echo.
 
-set "SCRIPT_DIR=%~dp0"
+set "SCRIPT_DIR=%~dp0..\"
 set "ENGINE=%SCRIPT_DIR%remaster_engine.py"
-set "GUI_LAUNCHER=%SCRIPT_DIR%Pharmakon_GUI.bat"
+set "GUI_LAUNCHER=%~dp0Pharmakon_GUI.bat"
 
 REM Find the best Python executable
 set "PY_EXE="

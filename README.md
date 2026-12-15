@@ -45,11 +45,11 @@
 ## 📚 Engineering Guides & Knowledge Base
 
 Deep architectural and operational documentation for producers, audio engineers, and AI creators:
-- [🔬 **PHARMAKON 3.0 Architectural Blueprint: Limiter-Aware Sub-Sync, Track Intelligence Map & True-Peak Ceiling Guard** (PHARMAKON_3_ARCHITECTURAL_GUIDE.md)](PHARMAKON_3_ARCHITECTURAL_GUIDE.md)  
+- [🔬 **PHARMAKON 3.0 Architectural Blueprint: Limiter-Aware Sub-Sync, Track Intelligence Map & True-Peak Ceiling Guard** (PHARMAKON_3_ARCHITECTURAL_GUIDE.md)](docs/PHARMAKON_3_ARCHITECTURAL_GUIDE.md)  
   *Micro-transient phase alignment, Virtual Micro-Limiter cost function, 9-sector macro segmentation, and subjective listening evaluation.*
-- [📖 **The Definitive Guide to Stem Mastering AI Music** (STEM_MASTERING_GUIDE.md)](STEM_MASTERING_GUIDE.md)  
+- [📖 **The Definitive Guide to Stem Mastering AI Music** (STEM_MASTERING_GUIDE.md)](docs/STEM_MASTERING_GUIDE.md)  
   *4-stem Wiener decomposition, sub-bass Linkwitz-Riley LR4 mono-locking, resolving kick-bass phase clashes, and streaming loudness targets.*
-- [🔬 **Neural Audio Detox: AI Audio Restoration Workflow** (AI_AUDIO_RESTORATION_WORKFLOW.md)](AI_AUDIO_RESTORATION_WORKFLOW.md)  
+- [🔬 **Neural Audio Detox: AI Audio Restoration Workflow** (AI_AUDIO_RESTORATION_WORKFLOW.md)](docs/AI_AUDIO_RESTORATION_WORKFLOW.md)  
   *Root cause analysis of Suno & Udio metallic whistle, ballistic resonance ducking @ 5.2 kHz, asymmetric Studer A800 tape saturation, and reading the Spectral Diagnosis Certificate.*
 
 ---
@@ -102,7 +102,7 @@ What the Clean Chain changes compared with Classic 3.1, measured on 14 AI tracks
 
 Loudness, the True-Peak ceiling, mono low end and Sub-Sync are unchanged.
 
-**Classic 3.1 switch.** The previous processing remains available bit-for-bit (`SOUND PROFILE → CLASSIC 3.1` in the console, or `classic_31: true` in the parameters). It is brighter and its saturation depends on the source level. Full engineering evidence: `DEV_NOTE_MATH_AUDIT_FIXES.md` (sections 14–19) and `bench/`.
+**Classic 3.1 switch.** The previous processing remains available bit-for-bit (`SOUND PROFILE → CLASSIC 3.1` in the console, or `classic_31: true` in the parameters). It is brighter and its saturation depends on the source level. Full engineering evidence: [`docs/DEV_NOTE_MATH_AUDIT_FIXES.md`](docs/DEV_NOTE_MATH_AUDIT_FIXES.md) (sections 14–19) and `bench/`.
 
 ---
 
@@ -214,7 +214,7 @@ Repair isolated defects (such as a screeched AI vocal note at 0:45) without alte
 PHARMAKON provides two streamlined workflows for stem mastering:
 
 ### 1. Autonomous Built-In Splitter (`🧬 SPLIT & STEM MASTER` button):
-* **Technology:** Proprietary lightweight pure SciPy mathematical DSP (STFT Harmonic-Percussive Source Separation with Wiener soft masks and stereo coherence filtering). Since 3.3.1 a kick gate moves the kick from Bass to Drums; since 3.3.2 bass notes that start on a kick stay in Bass (see the release notes for the measurements against Suno stems).
+* **Technology:** Proprietary lightweight pure SciPy mathematical DSP (STFT Harmonic-Percussive Source Separation with Wiener soft masks and stereo coherence filtering). Since 3.3.1 a kick gate moves the kick from Bass to Drums; since 3.3.2 bass notes that start on a kick stay in Bass (see the [release notes](docs/releases/) for the measurements against Suno stems).
 * **Advantages:** Zero downloads, no PyTorch or GPU required, runs on any laptop CPU. Isolates Drums transients, True-Mono Bass, Center Vocals, and Stereo Other.
 * **Acoustic Limitation:** Pure spectral math cannot distinguish human vocal formants from heavily distorted lead guitars centered in the exact same mid-range.
 
@@ -305,14 +305,14 @@ pip install -r requirements.txt
 #### 3. Launch console
 Double-click:
 ```text
-Pharmakon_GUI.bat
+Start_Pharmakon.bat
 ```
 *(Or run in terminal: `python gui/server.py`)*
 
 Open your browser at: 👉 **`http://127.0.0.1:7860`**
 
 #### macOS / Linux
-There is no packaged build for macOS or Linux yet. From the cloned source you can try `./run_mac_linux.sh` (Python 3.9+); this path is not tested on every release, so please report what you find in Issues.
+There is no packaged build for macOS or Linux yet. From the cloned source you can try `./scripts/run_mac_linux.sh` (Python 3.9+; it runs the command-line engine); this path is not tested on every release, so please report what you find in Issues.
 
 #### 4. Run DSP regression & benchmark suites
 ```bash
@@ -337,7 +337,7 @@ python tests/hunter_bench/run_hunter_bench.py
 Mathematical proofs, transfer functions, and AES/IEEE calibrations are documented in [`articles/`](articles/):
 * [01. Why Equalizers Cannot Cure AI Audio: The Physics of Dead Air Above 16 kHz](articles/01_why_equalizers_cannot_cure_ai_audio.md)
 * [02. Spectral Geometry vs Gigabyte Weights: Fast Deterministic DSP for Vocal Isolation](articles/02_neural_weights_vs_wiener_estimation.md)
-* [03. Beyond tanh: Engineering Asymmetric Saturation for Digital Audio](articles/03_magnetic_tape_physics_and_tanh_saturation.md) ([PDF Whitepaper](PHARMAKON_Saturation_Whitepaper.pdf))
+* [03. Beyond tanh: Engineering Asymmetric Saturation for Digital Audio](articles/03_magnetic_tape_physics_and_tanh_saturation.md) ([PDF Whitepaper](docs/PHARMAKON_Saturation_Whitepaper.pdf))
 * [04. Death in the Club: A Kick, a Bassline, and a Phase Problem That Refuses to Die](articles/04_death_in_the_club_sub_phase_cancellation.md) ([Original publication on X](https://x.com/LexGerek/status/2118355503122182427))
 * [05. The Peak Your Meter Never Shows: Inter-Sample Overs, Lossy Codecs and a Limiter That Leaves the Music Alone](articles/05_intersample_peaks_and_4x_oversampling.md)
 * [06. From Python to C++20: Architecting the Real-Time DSP Engine of PHARMAKON PRO](articles/06_from_python_to_cxx20_architecting_pharmakon_pro.md)

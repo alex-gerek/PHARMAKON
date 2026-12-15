@@ -2,7 +2,7 @@
 
 **Release date:** 2026-11-22
 
-Everything since 3.2.0 (2026-11-10). As in 3.2, every change was accepted on a measurement with a known right answer; the engineering record is in [DEV_NOTE_MATH_AUDIT_FIXES.md](DEV_NOTE_MATH_AUDIT_FIXES.md), notes 29–42. Short story of what we learned: [Two Mistakes Can Sound Right](articles/08_two_mistakes_can_sound_right.md) ([on X](https://x.com/LexGerek/status/2124566669762683097)).
+Everything since 3.2.0 (2026-11-10). As in 3.2, every change was accepted on a measurement with a known right answer; the engineering record is in [DEV_NOTE_MATH_AUDIT_FIXES.md](../DEV_NOTE_MATH_AUDIT_FIXES.md), notes 29–42. Short story of what we learned: [Two Mistakes Can Sound Right](../../articles/08_two_mistakes_can_sound_right.md) ([on X](https://x.com/LexGerek/status/2124566669762683097)).
 
 ## Sound
 

@@ -1,8 +1,8 @@
 @echo off
 chcp 65001 >nul
-title PHARMAKON 2.0 Studio Console
+title PHARMAKON Studio Console
 
-set "SCRIPT_DIR=%~dp0"
+set "SCRIPT_DIR=%~dp0..\"
 set "LAUNCHER=%SCRIPT_DIR%launcher.pyw"
 
 REM Detect pythonw for silent start or python as fallback

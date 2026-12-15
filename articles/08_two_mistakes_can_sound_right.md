@@ -2,7 +2,7 @@
 
 **Author:** Lex Gerek (Sound Architect / Engineer)  
 **Project:** PHARMAKON 3.2 Studio Console  
-**Engineering record:** [DEV_NOTE_MATH_AUDIT_FIXES.md](../DEV_NOTE_MATH_AUDIT_FIXES.md), notes 6, 16, 19 (tone) and 33, 35, 36 (beat grid and sections)
+**Engineering record:** [DEV_NOTE_MATH_AUDIT_FIXES.md](../docs/DEV_NOTE_MATH_AUDIT_FIXES.md), notes 6, 16, 19 (tone) and 33, 35, 36 (beat grid and sections)
 
 ![A hand lifts a blue glass off a concert photo: under the glass the colours look right, outside it the same photo is yellow](img/08_two_mistakes_cover.jpg)
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # PHARMAKON - Lex Gerek Audio Antidote & DSP Engine (Mac & Linux)
 
-DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )/.." && pwd )"
 
 echo "========================================================"
 echo "      PHARMAKON // AUDIO ANTIDOTE & MASTERING DSP"

@@ -6,7 +6,7 @@
 **Document Status:** Technical Whitepaper — Final Production Edition (v2.6)  
 **Implementation:** [`remaster_engine.py`](https://github.com/alex-gerek/PHARMAKON/blob/0af338f/remaster_engine.py#L130-L180) (`apply_tape_warmth_v2`)  
 **Native Engine:** `pharmakon_dsp.hpp` (`TapeWarmthModule`)  
-**PDF Edition:** [Download Camera-Ready PDF (`PHARMAKON_Saturation_Whitepaper.pdf`)](../PHARMAKON_Saturation_Whitepaper.pdf)  
+**PDF Edition:** [Download Camera-Ready PDF (`PHARMAKON_Saturation_Whitepaper.pdf`)](../docs/PHARMAKON_Saturation_Whitepaper.pdf)  
 **Theory Domain:** Non-Linear Waveshaping & Analog Magnetic Hysteresis (IEEE / AES)  
 **License:** Permissive MIT License  
 

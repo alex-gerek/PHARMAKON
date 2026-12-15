@@ -20,9 +20,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PORTABLE = ROOT / "tools" / "portable"          # launch scripts for the built app (not the dev ones)
-DOCS = ["AI_AUDIO_RESTORATION_WORKFLOW.md", "DEV_NOTE_MATH_AUDIT_FIXES.md", "PHARMAKON_3_ARCHITECTURAL_GUIDE.md",
-        "README.md", "RELEASE_NOTES_3.2.0.md", "RELEASE_NOTES_3.3.0.md", "RELEASE_NOTES_3.3.1.md", "RELEASE_NOTES_3.3.2.md",
-        "STEM_MASTERING_GUIDE.md"]
+DOCS = ["docs/AI_AUDIO_RESTORATION_WORKFLOW.md", "docs/DEV_NOTE_MATH_AUDIT_FIXES.md",
+        "docs/PHARMAKON_3_ARCHITECTURAL_GUIDE.md", "README.md", "docs/releases/RELEASE_NOTES_3.2.0.md",
+        "docs/releases/RELEASE_NOTES_3.3.0.md", "docs/releases/RELEASE_NOTES_3.3.1.md",
+        "docs/releases/RELEASE_NOTES_3.3.2.md", "docs/STEM_MASTERING_GUIDE.md"]   # repo paths; shipped flat in docs/
 
 
 def run(cmd):
@@ -51,15 +52,13 @@ def main():
     app = dist / "PHARMAKON"
     for f in sorted(PORTABLE.iterdir()):
         shutil.copy2(f, app / f.name)
-    for f in ("Create_Desktop_Shortcut.bat", "install_wizard.ps1", "pharmakon_hd_256.ico",
-              "VERSION.json", "VERSION.json.sig"):
+    for f in ("pharmakon_hd_256.ico", "VERSION.json", "VERSION.json.sig"):
         shutil.copy2(ROOT / f, app / f)
     (app / "docs").mkdir(exist_ok=True)
-    tracked = set(subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split())
     for name in DOCS:
-        src = ROOT / name if name in tracked else ROOT / "docs" / name
+        src = ROOT / name
         if src.exists():
-            shutil.copy2(src, app / "docs" / name)
+            shutil.copy2(src, app / "docs" / Path(name).name)
         else:
             print(f"[WARN] doc not found: {name}")
 

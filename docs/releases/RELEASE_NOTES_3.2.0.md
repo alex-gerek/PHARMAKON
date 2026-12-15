@@ -13,7 +13,7 @@ Everything the processing touches falls into one of two classes:
 
 Measurements tell us exactly what happened to the signal. Listening tells us whether the result is right.
 
-Full story of the audit: [Who Put Plastic in My Music?](articles/07_who_put_plastic_in_my_music.md) ([on X](https://x.com/LexGerek/status/2120167917488676895)).
+Full story of the audit: [Who Put Plastic in My Music?](../../articles/07_who_put_plastic_in_my_music.md) ([on X](https://x.com/LexGerek/status/2120167917488676895)).
 
 ## What changed in sound: Clean Chain vs Classic 3.1
 

@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title PHARMAKON 3.2 Studio Console
+title PHARMAKON Studio Console
 cd /d "%~dp0"
 
 if exist "C:\Python314\pythonw.exe" (

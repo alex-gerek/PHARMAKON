@@ -2,7 +2,7 @@
 
 **Release date:** 2026-11-25
 
-A small update on top of 3.3.1. Engineering record: [DEV_NOTE_MATH_AUDIT_FIXES.md](DEV_NOTE_MATH_AUDIT_FIXES.md), note 46.
+A small update on top of 3.3.1. Engineering record: [DEV_NOTE_MATH_AUDIT_FIXES.md](../DEV_NOTE_MATH_AUDIT_FIXES.md), note 46.
 
 ## Stems
 
