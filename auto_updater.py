@@ -180,6 +180,16 @@ def activate_live_patches(load_server: bool = False) -> bool:
     if not manifest:
         return False
 
+    # The manifest itself must carry a valid Ed25519 signature: per-file hashes only prove
+    # the files match the manifest, not that the manifest came from us.
+    try:
+        sig_text = (patch_dir / "VERSION.json.sig").read_text(encoding="utf-8").strip()
+    except Exception:
+        sig_text = ""
+    if not sig_text or not verify_manifest_signature(manifest, sig_text, UPDATE_PUBLIC_KEY_B64):
+        print("[SECURITY] Live patch manifest signature missing or invalid. Fallback to bundle.")
+        return False
+
     # Verify integrity of each patched file
     expected_files = manifest.get("files", {})
     for rel_path, expected_hash in expected_files.items():
@@ -197,6 +207,7 @@ def activate_live_patches(load_server: bool = False) -> bool:
         os.environ["PHARMAKON_STATIC_DIR"] = str(patched_static)
 
     saved_engine = sys.modules.get("remaster_engine")
+    saved_tm = sys.modules.get("track_map_engine")
     try:
         tm_file = patch_dir / "track_map_engine.py"
         if tm_file.is_file():
@@ -228,6 +239,10 @@ def activate_live_patches(load_server: bool = False) -> bool:
             sys.modules["remaster_engine"] = saved_engine
         else:
             sys.modules.pop("remaster_engine", None)
+        if saved_tm is not None:
+            sys.modules["track_map_engine"] = saved_tm
+        else:
+            sys.modules.pop("track_map_engine", None)
         os.environ.pop("PHARMAKON_STATIC_DIR", None)
         print(f"[AUTO-UPDATE] Fallback to built-in bundle ({exc})")
         return False
