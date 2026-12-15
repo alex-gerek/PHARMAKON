@@ -2663,7 +2663,7 @@ async function downloadOrSaveMaster(e) {
 
   const masterPath = lastResult?.master_path;
   if (!masterPath) {
-    updateStatus("No mastered audio rendered yet. Select a track and click 'COMMENCE RE-MASTERING' first!");
+    updateStatus("No mastered audio rendered yet. Select a track and click 'EXECUTE PRO SURGICAL MASTER' first!");
     return;
   }
 
@@ -2741,7 +2741,7 @@ async function downloadOrSaveDelta(e) {
   }
 
   if (!deltaPath && !masterPath) {
-    updateStatus("No rendered audio yet. Select a track and click 'COMMENCE RE-MASTERING' first!");
+    updateStatus("No rendered audio yet. Select a track and click 'EXECUTE PRO SURGICAL MASTER' first!");
     return;
   }
 

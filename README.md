@@ -292,7 +292,7 @@ If your production demands surgically isolated acapellas free of centered guitar
 1. **Launch Console:** Launch via the Desktop shortcut or `Start_Pharmakon.bat`. Your browser or desktop window will open to `http://127.0.0.1:7860`.
 2. **Load Audio:** Drag and drop any Suno, Udio, or vocal track (WAV, MP3, FLAC, OGG) onto the drop zone, or click **Browse**.
 3. **Select Processing Mode:**
-   - **Commence Re-Mastering:** Runs full-mix de-harshing, dynamic resonance notch, tape saturation, stereo widening, and 4x True-Peak limiting.
+   - **Execute Pro Surgical Master:** Runs full-mix de-harshing, dynamic resonance notch, tape saturation, stereo widening, and 4x True-Peak limiting.
    - **Split & Stem Master:** Separates the track into 4 stems (Vocals, Drums, Bass, Other), locks sub-bass mono phase, and masters each stem with custom dynamics.
 4. **Inspect & Compare:**
    - Press `A` to listen to the raw track, `B` for the mastered result, or `D` (Delta) to audition solely the extracted digital artifacts and harshness.
