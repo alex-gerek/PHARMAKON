@@ -77,3 +77,20 @@ def test_certificate_contains_only_measured_statements():
         assert canned not in h, canned
     assert "SOURCE DIAGNOSIS (MEASURED ON THE ORIGINAL)" in h
     assert f"{m['true_peak_proc_db']:+.2f} dBTP" in h
+
+
+def test_report_escapes_track_name():
+    """A track name is file-name text, not HTML: it must not become markup in the report.
+    '<' and '>' are legal in macOS/Linux file names (not on Windows), '&' everywhere."""
+    import sys
+    x = VR.synth_music(1, seconds=6.0)
+    x = x / np.max(np.abs(x)) * 0.5
+    _, m, _, _, _ = _run(x)
+    name = "Rock & Roll" if sys.platform == "win32" else "Rock & <img src=x onerror=alert(1)>"
+    out = tempfile.mkdtemp()
+    with contextlib.redirect_stdout(io.StringIO()):
+        f = re_eng.generate_mastering_report_html(name, m, out, dict(re_eng.DEFAULT_PARAMS))
+    h = open(f, encoding="utf-8").read()
+    assert "Rock &amp; " in h
+    assert f"<title>PHARMAKON // Mastering Certificate: {name}</title>" not in h
+    assert "<img src=x" not in h

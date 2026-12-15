@@ -2995,7 +2995,7 @@ function openMasteringReportModal() {
     <div style="background:linear-gradient(90deg, rgba(6,182,212,0.12) 0%, rgba(16,185,129,0.06) 100%); border:1px solid rgba(6,182,212,0.3); border-radius:8px; padding:12px 16px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center;">
       <div>
         <div style="font-family:var(--font-mono); font-size:10px; color:#64748b; letter-spacing:1px;">MASTERING AUDIO TARGET:</div>
-        <div style="font-family:var(--font-display); font-size:17px; font-weight:700; color:#fff;">${trackName}</div>
+        <div style="font-family:var(--font-display); font-size:17px; font-weight:700; color:#fff;">${String(trackName).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))}</div>
       </div>
       <div style="text-align:right; font-family:var(--font-mono); font-size:11px; color:#38bdf8;">
         <div>${m.sample_rate || '--'} Hz &bull; WAV</div>

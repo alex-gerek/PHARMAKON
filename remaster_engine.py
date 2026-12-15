@@ -3266,7 +3266,7 @@ def generate_mastering_report_html(track_name, metrics, output_dir, params=None)
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>PHARMAKON // Mastering Certificate: {track_name}</title>
+  <title>PHARMAKON // Mastering Certificate: {_esc(track_name)}</title>
   <style>
     :root {{
       --bg: #07090e;
@@ -3855,7 +3855,7 @@ def generate_mastering_report_html(track_name, metrics, output_dir, params=None)
     <div class="track-banner">
       <div>
         <div style="font-size: 11px; font-family: monospace; color: var(--muted); margin-bottom: 2px;">REMASTERED AUDIO TARGET:</div>
-        <div class="track-name">{track_name}</div>
+        <div class="track-name">{_esc(track_name)}</div>
       </div>
       <div class="track-specs">
         {metrics.get('sample_rate', '&mdash;')} Hz &bull; WAV {export_fmt} &bull; {metrics.get('duration_sec', '&mdash;')}s
