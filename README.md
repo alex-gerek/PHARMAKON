@@ -57,18 +57,6 @@ Everything runs locally on your computer: a portable build for Windows, and from
 
 ---
 
-## 📚 Engineering Guides & Knowledge Base
-
-Deep architectural and operational documentation for producers, audio engineers, and AI creators:
-- [🔬 **PHARMAKON 3.0 Architectural Blueprint: Limiter-Aware Sub-Sync, Track Intelligence Map & True-Peak Ceiling Guard** (PHARMAKON_3_ARCHITECTURAL_GUIDE.md)](docs/PHARMAKON_3_ARCHITECTURAL_GUIDE.md)  
-  *Micro-transient phase alignment, Virtual Micro-Limiter cost function, 9-sector macro segmentation, and subjective listening evaluation.*
-- [📖 **The Definitive Guide to Stem Mastering AI Music** (STEM_MASTERING_GUIDE.md)](docs/STEM_MASTERING_GUIDE.md)  
-  *4-stem Wiener decomposition, sub-bass Linkwitz-Riley LR4 mono-locking, resolving kick-bass phase clashes, and streaming loudness targets.*
-- [🔬 **Neural Audio Detox: AI Audio Restoration Workflow** (AI_AUDIO_RESTORATION_WORKFLOW.md)](docs/AI_AUDIO_RESTORATION_WORKFLOW.md)  
-  *Root cause analysis of Suno & Udio metallic whistle, ballistic resonance ducking @ 5.2 kHz, asymmetric Studer A800 tape saturation, and reading the Spectral Diagnosis Certificate.*
-
----
-
 ## 1. Why PHARMAKON: The Anatomy of "AI Poison"
 
 > 📺 **Official Studio Walkthrough (A/B & Delta Tests):**  
@@ -356,7 +344,18 @@ python tests/hunter_bench/run_hunter_bench.py
 
 ---
 
-## 10. Engineering Monographs & White Papers
+## 10. Engineering Guides, Monographs & White Papers
+
+### 📚 Guides
+Architectural and operational documentation for producers, audio engineers, and AI creators:
+- [🔬 **PHARMAKON 3.0 Architectural Blueprint: Limiter-Aware Sub-Sync, Track Intelligence Map & True-Peak Ceiling Guard** (PHARMAKON_3_ARCHITECTURAL_GUIDE.md)](docs/PHARMAKON_3_ARCHITECTURAL_GUIDE.md)  
+  *Micro-transient phase alignment, Virtual Micro-Limiter cost function, 9-sector macro segmentation, and subjective listening evaluation.*
+- [📖 **The Definitive Guide to Stem Mastering AI Music** (STEM_MASTERING_GUIDE.md)](docs/STEM_MASTERING_GUIDE.md)  
+  *4-stem Wiener decomposition, sub-bass Linkwitz-Riley LR4 mono-locking, resolving kick-bass phase clashes, and streaming loudness targets.*
+- [🔬 **Neural Audio Detox: AI Audio Restoration Workflow** (AI_AUDIO_RESTORATION_WORKFLOW.md)](docs/AI_AUDIO_RESTORATION_WORKFLOW.md)  
+  *Root cause analysis of Suno & Udio metallic whistle, ballistic resonance ducking @ 5.2 kHz, asymmetric Studer A800 tape saturation, and reading the Spectral Diagnosis Certificate.*
+
+### Monographs & white papers
 Mathematical proofs, transfer functions, and AES/IEEE calibrations are documented in [`articles/`](articles/):
 * [01. Why Equalizers Cannot Cure AI Audio: The Physics of Dead Air Above 16 kHz](articles/01_why_equalizers_cannot_cure_ai_audio.md)
 * [02. Spectral Geometry vs Gigabyte Weights: Fast Deterministic DSP for Vocal Isolation](articles/02_neural_weights_vs_wiener_estimation.md)
