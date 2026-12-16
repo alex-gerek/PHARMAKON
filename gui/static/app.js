@@ -63,6 +63,8 @@ let sourceDelta = null;
 let gainRaw = null;
 let gainHealed = null;
 let gainDelta = null;
+let deltaGuard = null;
+const DELTA_LISTEN_GAIN = 4.0; // +12 dB: the residue of a gentle master is quiet
 
 // audioHealed is the clock; the delta player follows it
 function syncDeltaToHealed(forceSeek) {
@@ -181,8 +183,16 @@ function initWebAudio() {
   sourceDelta = audioCtx.createMediaElementSource(audioDelta);
   gainDelta = audioCtx.createGain();
   gainDelta.gain.setValueAtTime(0.0, audioCtx.currentTime);
+  // Listening boost only (the WAV file stays at unity); a fast limiter keeps a big residue from clipping
+  deltaGuard = audioCtx.createDynamicsCompressor();
+  deltaGuard.threshold.setValueAtTime(-1.0, audioCtx.currentTime);
+  deltaGuard.knee.setValueAtTime(0.0, audioCtx.currentTime);
+  deltaGuard.ratio.setValueAtTime(20.0, audioCtx.currentTime);
+  deltaGuard.attack.setValueAtTime(0.001, audioCtx.currentTime);
+  deltaGuard.release.setValueAtTime(0.1, audioCtx.currentTime);
   sourceDelta.connect(gainDelta);
-  gainDelta.connect(monitorBus);
+  gainDelta.connect(deltaGuard);
+  deltaGuard.connect(monitorBus);
 
   monitorBus.connect(audioCtx.destination);
 
@@ -438,13 +448,13 @@ function selectAudioSource(source) {
       if (isPlaying && audioDelta.paused) audioDelta.play().catch(() => {});
       gainRaw.gain.setTargetAtTime(0.0, now, crossfadeTime);
       gainHealed.gain.setTargetAtTime(0.0, now, crossfadeTime);
-      gainDelta.gain.setTargetAtTime(1.0, now, crossfadeTime);
+      gainDelta.gain.setTargetAtTime(DELTA_LISTEN_GAIN, now, crossfadeTime);
     } else {
       // No delta file (older result): live subtraction, approximate
       gainRaw.gain.setTargetAtTime(1.0, now, crossfadeTime);
       gainHealed.gain.setTargetAtTime(-1.0, now, crossfadeTime);
     }
-    updateStatus("MONITORING [Δ] DELTA RESIDUE: Original minus loudness-matched master: only what PHARMAKON changed.");
+    updateStatus("MONITORING [Δ] DELTA RESIDUE: Original minus loudness-matched master: only what PHARMAKON changed (+12 dB listening boost).");
   } else {
     if (btnRaw) btnRaw.classList.remove('active');
     if (btnHealed) btnHealed.classList.add('active');
