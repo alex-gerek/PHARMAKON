@@ -2107,11 +2107,25 @@ function renderDiagnosis(d) {
   if (procInfo && trt.true_peak) procInfo.textContent = `TRUE-PEAK: ${Number(trt.true_peak.value).toFixed(2)} dBTP`;
 }
 
+// A newly picked file has not been measured yet: drop the previous track's verdict at once
+function clearDiagnosisForNewTarget() {
+  const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+  set('diagSourceIcon', '•');
+  set('diagSourceSummary', 'process a track to measure its defects');
+  set('diagTreatSummary', 'results appear after processing');
+  ['diagSourceList', 'diagTreatList'].forEach(id => { const ul = document.getElementById(id); if (ul) ul.innerHTML = ''; });
+  set('hudRawTag', 'SOURCE // AWAITING ANALYSIS');
+  set('hudRawInfo', 'TRUE-PEAK: --');
+  set('hudProcTag', 'PHARMAKON MASTER');
+  set('hudProcInfo', 'TRUE-PEAK: --');
+}
+
 // Clear the previous track's diagnosis while a new run measures (the old numbers stayed on
 // screen for the whole run and looked like the result of the new file).
 function resetDiagnosisView(name) {
   const what = name ? ` ${name}` : '';
   const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+  set('diagSourceIcon', '⏳');
   set('diagSourceSummary', `measuring${what}...`);
   set('diagTreatSummary', 'results appear after processing');
   ['diagSourceList', 'diagTreatList'].forEach(id => { const ul = document.getElementById(id); if (ul) ul.innerHTML = ''; });
@@ -2510,7 +2524,7 @@ async function handleDroppedFile(file) {
     });
     const data = await res.json();
     if (data.success) {
-      currentTarget = data.saved_path;
+      currentTarget = data.saved_path; clearDiagnosisForNewTarget();
       document.getElementById('targetPathInput').value = currentTarget;
       updateStatus(`File ready: ${file.name}. Trigger processing!`);
       runPharmakonProcess();
@@ -2528,7 +2542,7 @@ async function openNativeBrowser(mode = 'file') {
     const res = await fetch(`/api/browse-native?mode=${mode}`, { method: 'POST' });
     const data = await res.json();
     if (data.success && data.selected_path) {
-      currentTarget = data.selected_path;
+      currentTarget = data.selected_path; clearDiagnosisForNewTarget();
       document.getElementById('targetPathInput').value = currentTarget;
       updateStatus(`Loaded: ${currentTarget}`);
       runPharmakonProcess();
@@ -2557,7 +2571,7 @@ async function browseOrPaste() {
   }
 
   if (text && text.trim()) {
-    currentTarget = text.trim().replace(/^["']|["']$/g, '');
+    currentTarget = text.trim().replace(/^["']|["']$/g, ''); clearDiagnosisForNewTarget();
     document.getElementById('targetPathInput').value = currentTarget;
     updateStatus(`Target loaded: ${currentTarget}`);
     runPharmakonProcess();
@@ -2582,7 +2596,7 @@ function loadBundledDemo(demoId, autoProcess = true) {
   const demo = bundledDemos.find(d => d.id === demoId) || (bundledDemos.length > 0 ? bundledDemos[0] : null);
   if (!demo) return;
 
-  currentTarget = demo.rel_path || demo.path;
+  currentTarget = demo.rel_path || demo.path; clearDiagnosisForNewTarget();
   const inputEl = document.getElementById('targetPathInput');
   if (inputEl) inputEl.value = demo.rel_path || demo.path;
 
@@ -2599,7 +2613,7 @@ function loadBundledDemo(demoId, autoProcess = true) {
 }
 
 function loadPreset(path) {
-  currentTarget = path;
+  currentTarget = path; clearDiagnosisForNewTarget();
   document.getElementById('targetPathInput').value = path;
   updateStatus(`Loaded preset target: ${path}`);
   runPharmakonProcess();
@@ -2891,7 +2905,7 @@ function setupKeyboardShortcuts() {
     const pastedText = e.clipboardData ? e.clipboardData.getData('text') : '';
     if (pastedText && pastedText.trim() && e.target.tagName !== 'INPUT') {
       e.preventDefault();
-      currentTarget = pastedText.trim().replace(/^["']|["']$/g, '');
+      currentTarget = pastedText.trim().replace(/^["']|["']$/g, ''); clearDiagnosisForNewTarget();
       document.getElementById('targetPathInput').value = currentTarget;
       updateStatus(`Path ingested: ${currentTarget}`);
       runPharmakonProcess();
