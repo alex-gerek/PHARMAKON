@@ -150,9 +150,41 @@ def get_demos():
     return {"demos": DEMO_TRACKS}
 
 
+def _nd():
+    """macOS/Linux dialogs and open/reveal (imported lazily: Windows never needs it)."""
+    try:
+        from gui import native_dialogs
+    except ImportError:
+        import native_dialogs
+    return native_dialogs
+
+
+def _default_dir(*names):
+    for n in names:
+        d = os.path.expanduser(n)
+        if os.path.isdir(d):
+            return d
+    return os.path.expanduser("~")
+
+
 @app.post("/api/browse-native")
 def browse_native(mode: str = "file"):
-    """Opens native Windows file/folder picker dialog directly on user desktop."""
+    """Opens the native file/folder picker (Windows: tkinter, macOS: system dialog)."""
+    if sys.platform == "darwin":
+        title = "PHARMAKON // Select Stems Folder" if mode == "folder" else "PHARMAKON // Select Audio File"
+        selected = _nd().mac_choose(mode, title, _default_dir("~/Music"))
+        if selected:
+            return {"success": True, "selected_path": os.path.normpath(selected)}
+        return {"success": False, "cancelled": True}
+    if sys.platform.startswith("linux"):
+        try:
+            import tkinter  # noqa: F401  (python3-tk is optional on Linux)
+        except ImportError:
+            title = "PHARMAKON // Select Stems Folder" if mode == "folder" else "PHARMAKON // Select Audio File"
+            selected = _nd().linux_zenity_choose(mode, title, _default_dir("~/Music"))
+            if selected:
+                return {"success": True, "selected_path": os.path.normpath(selected)}
+            return {"success": False, "error": "No file dialog available: install python3-tk or zenity, or paste the path"}
     try:
         import tkinter as tk
         import tkinter.filedialog as fd
@@ -489,8 +521,10 @@ async def open_report_file(request: Request):
         if sys.platform == "win32":
             os.startfile(target_file)
             return {"success": True, "opened": target_file}
+        if _nd().open_path(target_file):
+            return {"success": True, "opened": target_file}
 
-        return {"success": False, "error": "Platform not supported"}
+        return {"success": False, "error": "No program found to open the report"}
     except Exception as e:
         return {"success": False, "error": str(e)}
 
@@ -561,6 +595,8 @@ async def save_image_as(request: Request):
 
 
 def _run_save_image_dialog(default_name: str) -> str:
+    if sys.platform == "darwin":
+        return _nd().mac_save("PHARMAKON // Save Mastering Certificate Image As...", default_name, _default_dir("~/Pictures", "~/Desktop"), ".png")
     import tkinter as tk
     import tkinter.filedialog as fd
     root = tk.Tk()
@@ -581,6 +617,8 @@ def _run_save_image_dialog(default_name: str) -> str:
 
 
 def _run_save_stems_zip_dialog(default_name: str) -> str:
+    if sys.platform == "darwin":
+        return _nd().mac_save("PHARMAKON // Save Stems Pack ZIP As...", default_name, _default_dir("~/Music", "~/Desktop"), ".zip")
     import tkinter as tk
     import tkinter.filedialog as fd
     root = tk.Tk()
@@ -678,6 +716,8 @@ async def save_stems_zip_as(request: Request):
 
 
 def _run_save_as_dialog(master_path: str) -> str:
+    if sys.platform == "darwin":
+        return _nd().mac_save("PHARMAKON // Save Lossless Master As...", os.path.basename(master_path), _default_dir("~/Music", "~/Desktop"), ".wav")
     import tkinter as tk
     import tkinter.filedialog as fd
     root = tk.Tk()
@@ -726,6 +766,8 @@ async def save_master_as(request: Request):
 
 
 def _run_save_delta_dialog(delta_path: str) -> str:
+    if sys.platform == "darwin":
+        return _nd().mac_save("PHARMAKON // Save Extracted Poison Delta As...", os.path.basename(delta_path), _default_dir("~/Music", "~/Desktop"), ".wav")
     import tkinter as tk
     import tkinter.filedialog as fd
     root = tk.Tk()
@@ -835,8 +877,10 @@ async def reveal_in_explorer(request: Request):
             elif p.is_dir():
                 subprocess.Popen(["explorer", target_str])
                 return {"success": True, "opened": target_str}
+        elif _nd().reveal_path(str(p)):
+            return {"success": True, "opened": str(p)}
 
-        return {"success": False, "error": "Platform not supported"}
+        return {"success": False, "error": "No file manager found"}
     except Exception as e:
         return JSONResponse(status_code=500, content={"success": False, "error": str(e)})
 

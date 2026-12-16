@@ -16,6 +16,8 @@ import sys
 import os
 import io
 import glob
+import shutil
+import subprocess
 import numpy as np
 import soundfile as sf
 import scipy.signal as signal
@@ -3991,6 +3993,19 @@ def generate_mastering_report_html(track_name, metrics, output_dir, params=None)
         f.write(html_content)
     return report_file
 
+def _open_folder(path):
+    """Shows the output folder: Explorer on Windows, Finder on macOS, xdg-open on Linux."""
+    try:
+        if sys.platform == 'win32':
+            os.system(f'explorer "{path}"')
+        elif sys.platform == 'darwin':
+            subprocess.Popen(["open", path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        elif shutil.which("xdg-open") and os.environ.get("DISPLAY"):
+            subprocess.Popen(["xdg-open", path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception:
+        pass
+
+
 def process_single_file(file_path, params=None, open_folder=True):
     """Processes a single audio file and outputs lossless master WAV + metrics."""
     file_path = file_path.strip().strip('"').strip("'")
@@ -4081,8 +4096,8 @@ def process_single_file(file_path, params=None, open_folder=True):
     print(f"  Loudness:    {metrics['lufs_orig']} LUFS -> {metrics['lufs_proc']} LUFS")
     print(f"=======================================================\n")
 
-    if open_folder and sys.platform == 'win32':
-        os.system(f'explorer "{out_dir}"')
+    if open_folder:
+        _open_folder(out_dir)
 
     return out_file, metrics
 
@@ -4374,8 +4389,8 @@ def process_stems_folder(target_folder, params=None, open_folder=True):
     print(f"  Loudness:    {metrics['lufs_orig']} LUFS -> {metrics['lufs_proc']} LUFS")
     print(f"=======================================================\n")
 
-    if open_folder and sys.platform == 'win32':
-        os.system(f'explorer "{remaster_dir}"')
+    if open_folder:
+        _open_folder(remaster_dir)
 
     return master_path, metrics
 

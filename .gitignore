@@ -70,3 +70,7 @@ wer_ab_benchmark.py
 .agents/
 Open_In_Antigravity.bat
 Lex_Gerek_Studio_Couch_Intro.jpg
+
+# macOS/Linux source run
+.venv/
+.pharmakon_server.log

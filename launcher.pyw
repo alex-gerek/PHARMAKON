@@ -50,8 +50,12 @@ def open_ui():
     ]
     edge_paths = [
         r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
     ]
+    if sys.platform == "darwin":
+        chrome_paths = ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+                        os.path.expanduser("~/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")]
+        edge_paths = ["/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"]
 
     # Prioritize Chrome App Mode
     for cp in chrome_paths:
@@ -86,7 +90,8 @@ def start_server_dev():
     else:
         subprocess.Popen([py_exe, SERVER_SCRIPT], cwd=str(PROJECT_DIR))
 
-    for _ in range(50):
+    # First start imports numpy/scipy and can take a while on a cold disk: wait up to 30 s
+    for _ in range(300):
         time.sleep(0.1)
         if is_server_running():
             break
