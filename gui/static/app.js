@@ -51,10 +51,38 @@ audioRaw.crossOrigin = "anonymous";
 audioHealed.crossOrigin = "anonymous";
 audioRaw.preload = "auto";
 audioHealed.preload = "auto";
+// Δ plays the engine's DELTA_POISON.wav (sample-exact, loudness-matched null).
+// Subtracting the two live players instead gave a loud smear: they drift by milliseconds.
+let audioDelta = new Audio();
+audioDelta.crossOrigin = "anonymous";
+audioDelta.preload = "auto";
+let hasDeltaStream = false;
 let sourceRaw = null;
 let sourceHealed = null;
+let sourceDelta = null;
 let gainRaw = null;
 let gainHealed = null;
+let gainDelta = null;
+
+// audioHealed is the clock; the delta player follows it
+function syncDeltaToHealed(forceSeek) {
+  if (!hasDeltaStream) return;
+  if (forceSeek || Math.abs(audioDelta.currentTime - audioHealed.currentTime) > 0.05) {
+    try { audioDelta.currentTime = audioHealed.currentTime; } catch (e) {}
+  }
+}
+audioHealed.addEventListener('play', () => {
+  if (!hasDeltaStream) return;
+  syncDeltaToHealed(true);
+  audioDelta.play().catch(() => {});
+});
+audioHealed.addEventListener('pause', () => { if (hasDeltaStream) audioDelta.pause(); });
+audioHealed.addEventListener('seeked', () => syncDeltaToHealed(true));
+audioHealed.addEventListener('timeupdate', () => {
+  if (!hasDeltaStream || audioHealed.paused) return;
+  if (audioDelta.paused) audioDelta.play().catch(() => {});
+  if (!audioDelta.seeking) syncDeltaToHealed(false);
+});
 let analyserRaw = null;
 let analyserHealed = null;
 let timeDataRaw = null;
@@ -150,6 +178,12 @@ function initWebAudio() {
   analyserHealed.connect(gainHealed);
   gainHealed.connect(monitorBus);
 
+  sourceDelta = audioCtx.createMediaElementSource(audioDelta);
+  gainDelta = audioCtx.createGain();
+  gainDelta.gain.setValueAtTime(0.0, audioCtx.currentTime);
+  sourceDelta.connect(gainDelta);
+  gainDelta.connect(monitorBus);
+
   monitorBus.connect(audioCtx.destination);
 
   // Phase Scope Goniometer Stereo L/R Splitter connected to monitorBus
@@ -215,12 +249,21 @@ function watchModalAudition() {
   modalAuditionRaf = requestAnimationFrame(tick);
 }
 
-function setupAudioStreams(origPath, masterPath) {
+function setupAudioStreams(origPath, masterPath, deltaPath) {
   audioRaw.src = `/api/stream?path=${encodeURIComponent(origPath)}`;
   audioHealed.src = `/api/stream?path=${encodeURIComponent(masterPath)}`;
 
   audioRaw.load();
   audioHealed.load();
+
+  hasDeltaStream = !!deltaPath;
+  if (hasDeltaStream) {
+    audioDelta.src = `/api/stream?path=${encodeURIComponent(deltaPath)}`;
+    audioDelta.load();
+  } else {
+    audioDelta.pause();
+    audioDelta.removeAttribute('src');
+  }
 
   audioHealed.addEventListener('loadedmetadata', () => {
     duration = audioHealed.duration;
@@ -375,6 +418,7 @@ function selectAudioSource(source) {
 
     gainRaw.gain.setTargetAtTime(1.0, now, crossfadeTime);
     gainHealed.gain.setTargetAtTime(0.0, now, crossfadeTime);
+    if (gainDelta) gainDelta.gain.setTargetAtTime(0.0, now, crossfadeTime);
     updateStatus("MONITORING [A] RAW DIGITAL AI: Unadulterated original input with digital artifacts.");
   } else if (source === 'delta') {
     if (btnRaw) btnRaw.classList.remove('active');
@@ -388,11 +432,19 @@ function selectAudioSource(source) {
     if (cardRaw) cardRaw.classList.remove('active-monitor');
     if (cardHealed) cardHealed.classList.remove('active-monitor');
 
-    // DELTA RESIDUE: Raw - Master (inverted phase on master)
-    // +6 dB boost (2.0x) so subtle removed harshness & rumble are clearly audible
-    gainRaw.gain.setTargetAtTime(2.0, now, crossfadeTime);
-    gainHealed.gain.setTargetAtTime(-2.0, now, crossfadeTime);
-    updateStatus("MONITORING [Δ] DELTA RESIDUE: Auditioning extracted poison & removed harshness (+6dB boost).");
+    // DELTA RESIDUE: the engine's null file (original - loudness-matched master), at unity gain
+    if (hasDeltaStream && gainDelta) {
+      syncDeltaToHealed(true);
+      if (isPlaying && audioDelta.paused) audioDelta.play().catch(() => {});
+      gainRaw.gain.setTargetAtTime(0.0, now, crossfadeTime);
+      gainHealed.gain.setTargetAtTime(0.0, now, crossfadeTime);
+      gainDelta.gain.setTargetAtTime(1.0, now, crossfadeTime);
+    } else {
+      // No delta file (older result): live subtraction, approximate
+      gainRaw.gain.setTargetAtTime(1.0, now, crossfadeTime);
+      gainHealed.gain.setTargetAtTime(-1.0, now, crossfadeTime);
+    }
+    updateStatus("MONITORING [Δ] DELTA RESIDUE: Original minus loudness-matched master: only what PHARMAKON changed.");
   } else {
     if (btnRaw) btnRaw.classList.remove('active');
     if (btnHealed) btnHealed.classList.add('active');
@@ -406,6 +458,7 @@ function selectAudioSource(source) {
 
     gainRaw.gain.setTargetAtTime(0.0, now, crossfadeTime);
     gainHealed.gain.setTargetAtTime(1.0, now, crossfadeTime);
+    if (gainDelta) gainDelta.gain.setTargetAtTime(0.0, now, crossfadeTime);
     updateStatus("MONITORING [B] PHARMAKON MASTER: Polished, glued analog master with True-Peak protection.");
   }
 }
@@ -1643,7 +1696,7 @@ async function runSplitAndStemMaster() {
     updateStatus(`SUCCESS! 4 stems extracted & mastered in ${elapsed}s! Master: ${data.track_name} - STUDIO_REMASTER.wav`);
 
     // Setup A/B/Δ monitoring streams
-    setupAudioStreams(data.original_path, data.master_path);
+    setupAudioStreams(data.original_path, data.master_path, data.delta_path || data.metrics?.delta_path);
 
     // Direct download button
     const dlBtn = document.getElementById('btnDownloadMaster');
@@ -1755,7 +1808,7 @@ async function runPharmakonProcess(isInitial = false) {
     const curPos = audioHealed.currentTime;
     const wasPlaying = isPlaying;
 
-    setupAudioStreams(data.original_path, data.master_path);
+    setupAudioStreams(data.original_path, data.master_path, data.delta_path || data.metrics?.delta_path);
 
     if (wasPlaying) {
       audioHealed.addEventListener('canplay', () => {
@@ -3392,7 +3445,7 @@ window.playTrackMapSectionFromModal = function(secIdx) {
     const orig = lastResult?.original_path || lastMetrics?.raw_path || "";
     const mstr = lastResult?.master_path || lastMetrics?.master_path || "";
     if (mstr) {
-      setupAudioStreams(orig, mstr);
+      setupAudioStreams(orig, mstr, lastResult?.delta_path || lastMetrics?.delta_path || "");
     }
   }
 

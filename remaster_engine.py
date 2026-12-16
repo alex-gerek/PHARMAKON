@@ -4006,6 +4006,24 @@ def _open_folder(path):
         pass
 
 
+def compute_null_delta(raw, master, sr):
+    """Null test residue: original minus the master gain-matched to the
+    original's integrated loudness. Without the match, a master that is simply
+    louder leaves the whole song in the delta. Returns (delta, gain_db applied
+    to the master)."""
+    raw_st = ensure_stereo(raw).astype(np.float64)
+    master_st = ensure_stereo(master).astype(np.float64)
+    n = min(len(raw_st), len(master_st))
+    raw_st, master_st = raw_st[:n], master_st[:n]
+    gain_db = 0.0
+    lufs_raw = calc_integrated_lufs(raw_st, sr)
+    lufs_master = calc_integrated_lufs(master_st, sr)
+    if lufs_raw > -70.0 and lufs_master > -70.0:
+        gain_db = float(np.clip(lufs_raw - lufs_master, -24.0, 24.0))
+    delta = raw_st - master_st * (10.0 ** (gain_db / 20.0))
+    return delta.astype(np.float32), round(gain_db, 2)
+
+
 def process_single_file(file_path, params=None, open_folder=True):
     """Processes a single audio file and outputs lossless master WAV + metrics."""
     file_path = file_path.strip().strip('"').strip("'")
@@ -4070,11 +4088,9 @@ def process_single_file(file_path, params=None, open_folder=True):
         metrics['match_input_loudness'] = match_loudness_report
         metrics['matched_master_path'] = matched_master_path
 
-    # Save Extracted Poison Delta (Null Difference: original - master)
+    # Save Extracted Poison Delta (Null Difference: original - loudness-matched master)
     try:
-        audio_st = ensure_stereo(audio)
-        min_len = min(len(audio_st), len(full_mix))
-        delta_audio = audio_st[:min_len] - full_mix[:min_len]
+        delta_audio, metrics['delta_gain_match_db'] = compute_null_delta(audio, full_mix, sr)
         out_delta = os.path.join(out_dir, f"{track_title} - DELTA_POISON.wav")
         sf.write(out_delta, delta_audio.astype(np.float32), sr, subtype='PCM_24')
         metrics['export_verification']['delta'] = verify_wav_export(out_delta, expected_subtype='PCM_24', expected_sr=sr)
@@ -4356,11 +4372,11 @@ def process_stems_folder(target_folder, params=None, open_folder=True):
         except Exception as tm_err:
             print(f"[WARN] Track Map build error: {tm_err}")
 
-    # Save Extracted Poison Delta (Null Difference: raw sum - master)
+    # Save Extracted Poison Delta (Null Difference: raw sum - loudness-matched master)
     try:
-        raw_st = ensure_stereo(raw_sum)
-        min_len = min(len(raw_st), len(master_mix))
-        delta_audio = raw_st[:min_len] - master_mix[:min_len]
+        delta_audio, delta_gain_db = compute_null_delta(raw_sum, master_mix, sr)
+        if metrics:
+            metrics['delta_gain_match_db'] = delta_gain_db
         delta_path = os.path.join(remaster_dir, f"{track_name} - DELTA_POISON.wav")
         sf.write(delta_path, delta_audio.astype(np.float32), sr, subtype='PCM_24')
         export_verif['delta'] = verify_wav_export(delta_path, expected_subtype='PCM_24', expected_sr=sr)
