@@ -2082,6 +2082,8 @@ function renderDiagnosis(d) {
     srcSum.textContent = (nIssue || nWarn)
       ? `${nIssue} defect(s), ${nWarn} warning(s) measured - ${flagged.join(', ')}`
       : 'no defects measured';
+    const icon = document.getElementById('diagSourceIcon');
+    if (icon) icon.textContent = nIssue ? '❌' : (nWarn ? '⚠️' : '✅');
   }
   const trtSum = document.getElementById('diagTreatSummary');
   if (trtSum) {

@@ -1751,6 +1751,17 @@ body.theme-cybernoir {
 }
 
 /* DIAGNOSIS & SURGERY REPORT BOXES */
+/* Only this link opens the report; clicking the empty strip around it no longer does */
+.diag-report-link {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 10.5px;
+  color: #64748b;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.diag-report-link:hover { color: #38bdf8; }
 .monitor-diagnosis {
   padding: 12px 14px;
   font-family: var(--font-mono);
