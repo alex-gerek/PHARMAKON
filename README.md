@@ -323,7 +323,21 @@ Open your browser at: 👉 **`http://127.0.0.1:7860`**
 The repository keeps only the five demo files the app offers (`demo_audio/`, about 15 MB). The Bronze Psalter stems and the original stem downloads are in [`demo-sources.zip`](https://github.com/alex-gerek/PHARMAKON/releases/download/v3.3.2/demo-sources.zip) (31 MB, an extra download on the [v3.3.2 release](https://github.com/alex-gerek/PHARMAKON/releases/tag/v3.3.2)); unzip it into the repository root to restore them.
 
 #### macOS / Linux
-There is no packaged build for macOS or Linux yet. From the cloned source you can try `./scripts/run_mac_linux.sh` (Python 3.9+; it runs the command-line engine); this path is not tested on every release, so please report what you find in Issues.
+[![macOS & Linux](https://github.com/alex-gerek/PHARMAKON/actions/workflows/macos-linux.yml/badge.svg)](https://github.com/alex-gerek/PHARMAKON/actions/workflows/macos-linux.yml)
+
+There is no packaged app for macOS or Linux; PHARMAKON runs from source with the full studio console. You need Python 3.9+ (macOS: [python.org](https://www.python.org/downloads/macos/) or `brew install python`; Linux: `python3` and `python3-venv`).
+
+```bash
+git clone https://github.com/alex-gerek/PHARMAKON.git
+cd PHARMAKON
+bash scripts/run_mac_linux.sh          # opens the console in your browser
+bash scripts/run_mac_linux.sh --stop   # stops it
+bash scripts/run_mac_linux.sh "My Track.wav"   # command-line mastering of a file or stems folder
+```
+
+The first start creates a private Python environment in `PHARMAKON/.venv` (nothing is installed system-wide). On macOS you can also double-click `scripts/PHARMAKON.command` (the first time: right-click → Open). File dialogs use the system pickers on macOS; on Linux they need `python3-tk` or `zenity`, otherwise paste the path or drag the file in.
+
+Every push is checked on macOS and Ubuntu by GitHub Actions: the full test suite, then this script starts the console and masters both bundled demos through the same API the browser uses (Demo 1 gives the same −0.46 dBTP / −11.54 LUFS as on Windows). Real-world reports from Mac and Linux users are welcome in Issues.
 
 #### 4. Run DSP regression & benchmark suites
 ```bash
