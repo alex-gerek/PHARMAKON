@@ -83,7 +83,7 @@ Fusing **Abbey Road 1974** analog tape warmth with **Blade Runner 2049** telemet
 
 ---
 
-## 🌿 Clean Chain — the default sound profile (since PHARMAKON 3.2)
+## 2. 🌿 Clean Chain — the default sound profile (since PHARMAKON 3.2)
 
 **Goal: music you can listen to for hours without fatigue.** PHARMAKON removes the *measurable* defects that make long listening tiring, and leaves matters of taste — tonal balance, character, the author's intent — as close to the original as possible.
 
@@ -109,7 +109,7 @@ Loudness, the True-Peak ceiling, mono low end and Sub-Sync are unchanged.
 
 ---
 
-## ⚡ What's New in PHARMAKON 3.0 (Comparison with v2.0)
+## 3. ⚡ What's New in PHARMAKON 3.0 (Comparison with v2.0)
 
 Compared to PHARMAKON 2.0, version 3.0 represents a major evolutionary leap from static single-track heuristics to **dynamic musical intelligence and transient-guarded mastering**:
 
@@ -133,7 +133,7 @@ Compared to PHARMAKON 2.0, version 3.0 represents a major evolutionary leap from
 
 ---
 
-## 2. DSP Core Innovations
+## 4. DSP Core Innovations
 
 ### 🔬 1. Auto Spectral Antidote (Resonance Peak Detection)
 Performs Welch Power Spectral Density FFT analysis and algorithmically isolates resonant whistling peaks via `scipy.signal.find_peaks` (e.g. 5307.9 Hz at +9.1 dB excess), automatically tuning notch center frequency and Q-factor.
@@ -164,7 +164,7 @@ Every rendered studio master, `RAW_SUM`, `DELTA_POISON`, and stem WAV is explici
 
 ---
 
-## 3. Monitoring Bay: A / B / Δ (Delta Residue)
+## 5. Monitoring Bay: A / B / Δ (Delta Residue)
 
 Three click-free, phase-aligned auditioning modes:
 
@@ -179,7 +179,7 @@ Three click-free, phase-aligned auditioning modes:
 
 ---
 
-## 4. Visualizers & CRT Oscilloscopes
+## 6. Visualizers & CRT Oscilloscopes
 
 - **⚡ DUAL BEAMS (Key `1`):** Twin 60 FPS P1 green phosphor CRT oscilloscopes displaying RAW and MASTER simultaneously.
 - **📺 SINGLE SCOPE (Key `2`):** Focused single-channel cathode-ray tube view.
@@ -190,7 +190,7 @@ Three click-free, phase-aligned auditioning modes:
 
 ---
 
-## 5. Surgical Punch-In Caliper
+## 7. Surgical Punch-In Caliper
 
 Repair isolated defects (such as a screeched AI vocal note at 0:45) without altering the rest of your song:
 1. Drag calipers directly on the waveform to select the damaged segment.
@@ -200,7 +200,7 @@ Repair isolated defects (such as a screeched AI vocal note at 0:45) without alte
 
 ---
 
-## 6. Studio AI Presets
+## 8. Studio AI Presets
 
 | Profile | Description | Factory Settings |
 |---|---|---|
@@ -212,7 +212,7 @@ Repair isolated defects (such as a screeched AI vocal note at 0:45) without alte
 
 ---
 
-## 7. Stem Separation: Built-In Fast DSP vs Dedicated AI Splitters (Demucs / UVR5)
+## 9. Stem Separation: Built-In Fast DSP vs Dedicated AI Splitters (Demucs / UVR5)
 
 PHARMAKON provides two streamlined workflows for stem mastering:
 
@@ -232,7 +232,7 @@ If your production demands surgically isolated acapellas free of centered guitar
 
 ---
 
-## 8. Studio Mastering Certificate & Export
+## 10. Studio Mastering Certificate & Export
 
 1. **📄 OPEN FULL REPORT:** Opens an interactive HTML diagnostic report in your default browser with SVG spectrograms, LUFS/True-Peak metrics, and unique mastering serial number.
 2. **📸 EXPORT PNG CARD:** Generates a studio quality certificate card via native Windows "Save As..." dialog.
@@ -247,7 +247,7 @@ If your production demands surgically isolated acapellas free of centered guitar
 
 ---
 
-## 9. 🚀 Installation & Quick Start
+## 11. 🚀 Installation & Quick Start
 
 ### Option 1: Zero-Install Windows Package (Recommended for Producers & Creators)
 > **No Python, no command-line, no compilers, no external libraries required.**
@@ -344,7 +344,7 @@ python tests/hunter_bench/run_hunter_bench.py
 
 ---
 
-## 10. Engineering Guides, Monographs & White Papers
+## 12. Engineering Guides, Monographs & White Papers
 
 ### 📚 Guides
 Architectural and operational documentation for producers, audio engineers, and AI creators:
@@ -368,7 +368,7 @@ Mathematical proofs, transfer functions, and AES/IEEE calibrations are documente
 
 ---
 
-## 11. Real-Time DAW Plugin: PHARMAKON PRO
+## 13. Real-Time DAW Plugin: PHARMAKON PRO
 Looking for zero-latency, sample-accurate DAW integration?
 
 **PHARMAKON PRO** is the commercial real-time C++20 DAW plugin (VST3, AU, CLAP, Standalone) built on JUCE 8 with dual 60 FPS vector CRT displays, 45-degree Lissajous phase goniometer, and AVX2-accelerated DSP for Ableton Live, Cockos REAPER, FL Studio, Logic Pro, and Cubase.
@@ -376,7 +376,7 @@ Looking for zero-latency, sample-accurate DAW integration?
 
 ---
 
-## 12. Author & License
+## 14. Author & License
 Conceived and engineered by **Lex Gerek**  
 * X / Twitter: [@LexGerek](https://x.com/LexGerek)
 
