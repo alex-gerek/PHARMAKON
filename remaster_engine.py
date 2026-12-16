@@ -16,8 +16,6 @@ import sys
 import os
 import io
 import glob
-import shutil
-import subprocess
 import numpy as np
 import soundfile as sf
 import scipy.signal as signal
@@ -3995,6 +3993,8 @@ def generate_mastering_report_html(track_name, metrics, output_dir, params=None)
 
 def _open_folder(path):
     """Shows the output folder: Explorer on Windows, Finder on macOS, xdg-open on Linux."""
+    import shutil
+    import subprocess    # local imports: keeps apply_tape_warmth_v2 at its pinned line
     try:
         if sys.platform == 'win32':
             os.system(f'explorer "{path}"')
