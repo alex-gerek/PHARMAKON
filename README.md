@@ -24,6 +24,11 @@
   </a>
 </p>
 
+**PHARMAKON is a free, open-source mastering console for AI-generated music (Suno, Udio).**
+Raw AI audio has measurable, repeatable defects: narrow resonant peaks that wear out the ears, a wide and phase-smeared low end, inter-sample overs above 0 dBFS and energy below 32 Hz that only eats headroom.
+PHARMAKON measures them on your track and treats only what it measured, with plain DSP math and no AI models. Every change is listed in a before → after report, and the **Δ** button lets you hear exactly what was removed.
+Everything runs locally on your computer: a portable build for Windows, and from source on macOS and Linux.
+
 <p align="center">
   <img src="assets/screenshots/console.jpg" width="900" alt="PHARMAKON 3.3 console: Demo 1 (Bronze Psalter) processed, raw audio and PHARMAKON master on two live oscilloscopes">
 </p>
