@@ -1,0 +1,67 @@
+name: macOS & Linux
+
+# PHARMAKON ships a Windows portable build; on macOS and Linux it runs from source.
+# This job proves that on every push: tests, then the real start script, the console
+# and the bundled demos mastered through the same HTTP API the browser UI uses.
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run-from-source:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test suite
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+          python -m pytest -q
+
+      - name: Start the console with scripts/run_mac_linux.sh
+        run: ./scripts/run_mac_linux.sh
+
+      - name: Console answers and masters both demos through the API
+        run: |
+          set -e
+          code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:7860/)
+          test "$code" = "200"
+          TOKEN=$(cat .session_token)
+          curl -sf -H "X-Session-Token: $TOKEN" http://127.0.0.1:7860/api/demos > /dev/null
+          for target in demo_audio/bronze_psalter/Bronze_Psalter_Demo.wav demo_audio/gravity_stems; do
+            echo "== $target"
+            curl -sf -X POST http://127.0.0.1:7860/api/process \
+              -H "X-Session-Token: $TOKEN" -H "Content-Type: application/json" \
+              -d "{\"target_path\": \"$target\", \"mode\": \"pharmakon1\"}" > result.json
+            python - <<'PY'
+          import json, os
+          r = json.load(open("result.json"))
+          assert r.get("success"), r
+          assert os.path.isfile(r["master_path"]), r["master_path"]
+          m = r.get("metrics", {})
+          print("master:", os.path.basename(r["master_path"]),
+                "| true-peak:", m.get("true_peak_proc_db"), "dBTP | LUFS:", m.get("lufs_proc"))
+          PY
+          done
+
+      - name: Stop the console
+        if: always()
+        run: |
+          ./scripts/run_mac_linux.sh --stop || true
+          cat .pharmakon_server.log || true
