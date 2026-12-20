@@ -1,10 +1,10 @@
 {
   "app": "PHARMAKON",
-  "version": "3.3.2",
-  "build_date": "2026-11-25",
+  "version": "3.3.3",
+  "build_date": "2026-12-20",
   "channel": "production",
-  "release_url": "https://github.com/alex-gerek/PHARMAKON/releases/tag/v3.3.2",
-  "notes": "PHARMAKON 3.3.2: split-and-master keeps bass notes that start on a kick in the Bass stem; a pitched 808 / tom still goes to Drums (drums +0.24 dB, bass +0.41 dB SI-SDR vs 3.3.1 on 10 tracks, every track better).",
+  "release_url": "https://github.com/alex-gerek/PHARMAKON/releases/tag/v3.3.3",
+  "notes": "PHARMAKON 3.3.3: macOS and Linux run the full console from source; \u0394 is a sample-exact, loudness-matched null (+12 dB monitor boost, WAV at unity); report link and source-verdict fixes; signed-manifest check for live patches and other security fixes. Mastering sound unchanged.",
   "patch_files": [
     "remaster_engine.py",
     "gui/server.py",
@@ -13,13 +13,13 @@
     "gui/static/style.css",
     "track_map_engine.py"
   ],
-  "release_tag": "v3.3.2",
+  "release_tag": "v3.3.3",
   "files": {
-    "remaster_engine.py": "2e9a817d0616d3ee6694195d30f8755ac43fc7d767b7900f91d0db617a151ec3",
-    "gui/server.py": "eeadb8cedfb25e265dd40add37848a48d385025bde8e561c55bb24faf4f63ffb",
-    "gui/static/index.html": "9bc9d173317597b741ca2575f34a826a05e9e1171e21334de144fa5fb9513a11",
-    "gui/static/app.js": "abc4be6500e4c356ea39ac784e5a6a30736777413a5c2ecd5b98eb739152d0f9",
-    "gui/static/style.css": "7589d68b682f6ed5b30ce5838d54cbbce931ea0853c52cf410a61bab4b8157dc",
+    "remaster_engine.py": "3ba7f8c537a6d25158adaa45cf5fb3f03024774a5d991a0ce05ac306c4898d7e",
+    "gui/server.py": "e12e79082da7d77548a438cdc3f4b2a8af5455c85fbfa60f9757c2515c08f1e1",
+    "gui/static/index.html": "e64212fefc7088f7dbd9dcb324d56330f085a1ed01edcf1561a0d1b35dcf0a52",
+    "gui/static/app.js": "0b2f2bcad6921a69696685eaaf53070de9dbc27cfd95ef317276ebfb606ec5b1",
+    "gui/static/style.css": "6a9f70aba6dc477b0d41af26c0497fc27bfd7d5e3e0a6acd1cde16ef73e1c0fa",
     "track_map_engine.py": "75c2670000d284a3ffb9ef80f7cd91296015bd48b6d2644a2eff450936043b2e"
   }
 }
