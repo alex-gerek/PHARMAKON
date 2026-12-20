@@ -6,11 +6,22 @@ Add-Type -AssemblyName System.Drawing
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 if (-not $scriptDir) { $scriptDir = (Get-Location).Path }
 
-$defaultDest = Join-Path ([System.Environment]::GetFolderPath('LocalApplicationData')) "Programs\PHARMAKON 3.2"
+# Version from the signed manifest shipped next to this script
+$appVersion = "3.x"
+try {
+    $manifestPath = Join-Path $scriptDir "VERSION.json"
+    if (Test-Path $manifestPath) { $appVersion = (Get-Content $manifestPath -Raw | ConvertFrom-Json).version }
+} catch {}
+
+# Default folder: "PHARMAKON"; an older install in "PHARMAKON 3.2" is updated in place
+$programsBase = Join-Path ([System.Environment]::GetFolderPath('LocalApplicationData')) "Programs"
+$legacyDest = Join-Path $programsBase "PHARMAKON 3.2"
+$defaultDest = Join-Path $programsBase "PHARMAKON"
+if ((Test-Path $legacyDest) -and -not (Test-Path $defaultDest)) { $defaultDest = $legacyDest }
 
 # Main Form
 $form = New-Object System.Windows.Forms.Form
-$form.Text = "PHARMAKON 3.2 (v3.2.0) // Installation Wizard"
+$form.Text = "PHARMAKON v$appVersion // Installation Wizard"
 $form.Size = New-Object System.Drawing.Size(560, 420)
 $form.StartPosition = "CenterScreen"
 $form.FormBorderStyle = "FixedDialog"
@@ -27,7 +38,7 @@ if (Test-Path $icoPath) {
 
 # Header Label
 $lblTitle = New-Object System.Windows.Forms.Label
-$lblTitle.Text = "PHARMAKON 3.2 Studio Console"
+$lblTitle.Text = "PHARMAKON Studio Console"
 $lblTitle.Font = New-Object System.Drawing.Font("Segoe UI", 16, [System.Drawing.FontStyle]::Bold)
 $lblTitle.ForeColor = [System.Drawing.Color]::FromArgb(6, 182, 212)
 $lblTitle.Location = New-Object System.Drawing.Point(24, 18)
@@ -35,7 +46,7 @@ $lblTitle.Size = New-Object System.Drawing.Size(500, 32)
 $form.Controls.Add($lblTitle)
 
 $lblSub = New-Object System.Windows.Forms.Label
-$lblSub.Text = "Neural Audio Antidote & Stem Mastering Setup | Build v3.2.0"
+$lblSub.Text = "Neural Audio Antidote & Stem Mastering Setup | Build v$appVersion"
 $lblSub.Font = New-Object System.Drawing.Font("Segoe UI", 9)
 $lblSub.ForeColor = [System.Drawing.Color]::FromArgb(148, 163, 184)
 $lblSub.Location = New-Object System.Drawing.Point(26, 52)
@@ -76,7 +87,7 @@ $btnBrowse.ForeColor = [System.Drawing.Color]::White
 $btnBrowse.FlatStyle = "Flat"
 $btnBrowse.Add_Click({
     $fbd = New-Object System.Windows.Forms.FolderBrowserDialog
-    $fbd.Description = "Select destination folder for PHARMAKON 3.2"
+    $fbd.Description = "Select destination folder for PHARMAKON"
     $fbd.SelectedPath = $txtDest.Text
     if ($fbd.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) {
         $txtDest.Text = $fbd.SelectedPath
@@ -102,7 +113,7 @@ $chkStartMenu.Size = New-Object System.Drawing.Size(450, 24)
 $form.Controls.Add($chkStartMenu)
 
 $chkLaunch = New-Object System.Windows.Forms.CheckBox
-$chkLaunch.Text = "Launch PHARMAKON 3.2 immediately after installation"
+$chkLaunch.Text = "Launch PHARMAKON immediately after installation"
 $chkLaunch.Checked = $true
 $chkLaunch.Font = New-Object System.Drawing.Font("Segoe UI", 9.5)
 $chkLaunch.Location = New-Object System.Drawing.Point(28, 224)
@@ -171,7 +182,7 @@ $btnInstall.Add_Click({
         $dstFull = [System.IO.Path]::GetFullPath($targetDir).TrimEnd('\')
 
         if ($srcFull -ne $dstFull) {
-            $lblStatus.Text = "Copying PHARMAKON 3.2 files..."
+            $lblStatus.Text = "Copying PHARMAKON v$appVersion files..."
             $pBar.Value = 40
             $form.Refresh()
 
@@ -196,13 +207,29 @@ $btnInstall.Add_Click({
             $iconTarget = Join-Path $targetDir "_internal\pharmakon_hd_256.ico"
         }
 
+        # Old "PHARMAKON 3.2" shortcuts that point into this folder are replaced by "PHARMAKON"
+        $oldLinks = @((Join-Path ([System.Environment]::GetFolderPath('Desktop')) "PHARMAKON 3.2.lnk"),
+                      (Join-Path ([System.Environment]::GetFolderPath('Programs')) "PHARMAKON 3.2\PHARMAKON 3.2.lnk"))
+        foreach ($old in $oldLinks) {
+            if (Test-Path $old) {
+                try {
+                    $oldTarget = $wsh.CreateShortcut($old).TargetPath
+                    if ($oldTarget -and ([System.IO.Path]::GetFullPath($oldTarget)).StartsWith($dstFull, [System.StringComparison]::OrdinalIgnoreCase)) {
+                        Remove-Item $old -Force
+                        $oldDir = Split-Path $old -Parent
+                        if ((Split-Path $oldDir -Leaf) -eq "PHARMAKON 3.2" -and -not (Get-ChildItem $oldDir)) { Remove-Item $oldDir -Force }
+                    }
+                } catch {}
+            }
+        }
+
         # 1. Desktop Shortcut
         if ($chkDesktop.Checked) {
             $desktopDir = [System.Environment]::GetFolderPath('Desktop')
-            $deskShortcut = $wsh.CreateShortcut((Join-Path $desktopDir "PHARMAKON 3.2.lnk"))
+            $deskShortcut = $wsh.CreateShortcut((Join-Path $desktopDir "PHARMAKON.lnk"))
             $deskShortcut.TargetPath = $targetExe
             $deskShortcut.WorkingDirectory = $targetDir
-            $deskShortcut.Description = "PHARMAKON 3.2 Studio Console // Neural Audio Antidote & Stem Mastering"
+            $deskShortcut.Description = "PHARMAKON Studio Console // Neural Audio Antidote & Stem Mastering"
             if (Test-Path $iconTarget) {
                 $deskShortcut.IconLocation = "$iconTarget,0"
             }
@@ -211,14 +238,14 @@ $btnInstall.Add_Click({
 
         # 2. Start Menu Shortcut
         if ($chkStartMenu.Checked) {
-            $programsDir = Join-Path ([System.Environment]::GetFolderPath('Programs')) "PHARMAKON 3.2"
+            $programsDir = Join-Path ([System.Environment]::GetFolderPath('Programs')) "PHARMAKON"
             if (-not (Test-Path $programsDir)) {
                 New-Item -ItemType Directory -Path $programsDir -Force | Out-Null
             }
-            $startShortcut = $wsh.CreateShortcut((Join-Path $programsDir "PHARMAKON 3.2.lnk"))
+            $startShortcut = $wsh.CreateShortcut((Join-Path $programsDir "PHARMAKON.lnk"))
             $startShortcut.TargetPath = $targetExe
             $startShortcut.WorkingDirectory = $targetDir
-            $startShortcut.Description = "PHARMAKON 3.2 Studio Console"
+            $startShortcut.Description = "PHARMAKON Studio Console"
             if (Test-Path $iconTarget) {
                 $startShortcut.IconLocation = "$iconTarget,0"
             }
@@ -235,7 +262,7 @@ $btnInstall.Add_Click({
         }
 
         [System.Windows.Forms.MessageBox]::Show(
-            "PHARMAKON v3.2.0 has been installed successfully!`n`nLocation: $targetDir`nDesktop Shortcut: Created",
+            "PHARMAKON v$appVersion has been installed successfully!`n`nLocation: $targetDir`nDesktop Shortcut: Created",
             "Installation Complete",
             [System.Windows.Forms.MessageBoxButtons]::OK,
             [System.Windows.Forms.MessageBoxIcon]::Information
