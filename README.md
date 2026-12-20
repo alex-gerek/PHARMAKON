@@ -7,8 +7,8 @@
 ### Created by Lex Gerek // Abbey Road 1974 × Blade Runner 2049
 
 <p align="center">
-  <a href="https://github.com/alex-gerek/PHARMAKON/releases/download/v3.3.4/PHARMAKON_v3.3.4_Windows_Portable.zip">
-    <img src="https://raw.githubusercontent.com/alex-gerek/PHARMAKON/b40dda856a493864f5f29b3e99331e7a7003dfc0/assets/badges/btn_download_v3.svg" alt="Download Windows Portable v3.3.4">
+  <a href="https://github.com/alex-gerek/PHARMAKON/releases/download/v3.3.5/PHARMAKON_v3.3.5_Windows_Portable.zip">
+    <img src="https://raw.githubusercontent.com/alex-gerek/PHARMAKON/e11f761df30fd53277858605c9e21bc7ca200a04/assets/badges/btn_download_v3.svg" alt="Download Windows Portable v3.3.5">
   </a>
   &nbsp;
   <a href="https://github.com/alex-gerek/PHARMAKON/releases/download/v2.0.3/PHARMAKON_v2.0.3_Windows_Portable.zip">
@@ -40,7 +40,7 @@ Everything runs locally on your computer: a portable build for Windows, and from
 <p align="center"><sub>The report for the same demo inside the app (MASTERING REPORT button): diagnosis, treatment, track map and spectrum, with PNG export and the full HTML report one click away.</sub></p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/alex-gerek/PHARMAKON/b40dda856a493864f5f29b3e99331e7a7003dfc0/assets/badges/badge_version_3.svg" alt="Version 3.3.4">
+  <img src="https://raw.githubusercontent.com/alex-gerek/PHARMAKON/e11f761df30fd53277858605c9e21bc7ca200a04/assets/badges/badge_version_3.svg" alt="Version 3.3.5">
   <img src="assets/badges/badge_track_map.svg" alt="Track Map">
   <img src="assets/badges/badge_sub_sync.svg" alt="Sub-Sync">
   <img src="assets/badges/badge_true_peak.svg" alt="True Peak Guard">
@@ -254,7 +254,7 @@ If your production demands surgically isolated acapellas free of centered guitar
 > **No Python, no command-line, no compilers, no external libraries required.**
 
 1. **Download & Extract:**  
-   Download **[PHARMAKON_v3.3.4_Windows_Portable.zip](https://github.com/alex-gerek/PHARMAKON/releases/download/v3.3.4/PHARMAKON_v3.3.4_Windows_Portable.zip)** (80 MB). All versions are on the [Releases page](https://github.com/alex-gerek/PHARMAKON/releases); the frozen 2.0 line stays available as v2.0.3.  
+   Download **[PHARMAKON_v3.3.5_Windows_Portable.zip](https://github.com/alex-gerek/PHARMAKON/releases/download/v3.3.5/PHARMAKON_v3.3.5_Windows_Portable.zip)** (80 MB). All versions are on the [Releases page](https://github.com/alex-gerek/PHARMAKON/releases); the frozen 2.0 line stays available as v2.0.3.  
    > *Important:* Right-click the downloaded `.zip` file and select **"Extract All..."** into a folder of your choice (e.g. `Downloads`, `Desktop`, or `C:\PHARMAKON`). Running directly from inside an unextracted zip runs in a temporary cache.
 
 2. **Choose your installation method:**
@@ -277,7 +277,7 @@ If your production demands surgically isolated acapellas free of centered guitar
      - To cleanly stop the background engine when finished, double-click **`Stop_Pharmakon.bat`**.
 
 3. **🔄 Smart Online Auto-Update (`AUTO-SYNC`):**  
-   - On launch (or when clicking the header **`AUTO-SYNC v3.3.4`** status pill, which shows your installed version), PHARMAKON checks the Ed25519-signed GitHub `VERSION.json` for verified DSP & UI patches, syntax-validates them atomically into `_live_patches/`, and hot-mounts updates on the fly.  
+   - On launch (or when clicking the header **`AUTO-SYNC v3.3.5`** status pill, which shows your installed version), PHARMAKON checks the Ed25519-signed GitHub `VERSION.json` for verified DSP & UI patches, syntax-validates them atomically into `_live_patches/`, and hot-mounts updates on the fly.  
    - **100% Offline Ready:** Remains completely standalone and functional with zero internet connection.
 
 ---
@@ -328,7 +328,7 @@ The repository keeps only the five demo files the app offers (`demo_audio/`, abo
 
 There is no packaged app for macOS or Linux; PHARMAKON runs from source with the full studio console. You need Python 3.9+ (macOS: [python.org](https://www.python.org/downloads/macos/) or `brew install python`; Linux: `python3` and `python3-venv`).
 
-Download **[PHARMAKON_v3.3.4_macOS_Linux.zip](https://github.com/alex-gerek/PHARMAKON/releases/download/v3.3.4/PHARMAKON_v3.3.4_macOS_Linux.zip)** (34 MB) and unzip it. In Terminal type `cd ` (with a space), drag the unzipped `PHARMAKON` folder into the window, press Enter, then run the script. Or clone the repository:
+Download **[PHARMAKON_v3.3.5_macOS_Linux.zip](https://github.com/alex-gerek/PHARMAKON/releases/download/v3.3.5/PHARMAKON_v3.3.5_macOS_Linux.zip)** (34 MB) and unzip it. In Terminal type `cd ` (with a space), drag the unzipped `PHARMAKON` folder into the window, press Enter, then run the script. Or clone the repository:
 
 ```bash
 git clone https://github.com/alex-gerek/PHARMAKON.git   # or the unzipped release folder
