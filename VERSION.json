@@ -1,10 +1,10 @@
 {
   "app": "PHARMAKON",
-  "version": "3.3.4",
+  "version": "3.3.5",
   "build_date": "2026-12-20",
   "channel": "production",
-  "release_url": "https://github.com/alex-gerek/PHARMAKON/releases/tag/v3.3.4",
-  "notes": "PHARMAKON 3.3.4: the four stems of the split add back to the mix exactly (masks on the simplex); separation quality unchanged on 16 tracks; split-and-master keeps the balance of the original mix.",
+  "release_url": "https://github.com/alex-gerek/PHARMAKON/releases/tag/v3.3.5",
+  "notes": "PHARMAKON 3.3.5: the HTML mastering report header says PHARMAKON 3.3 (it still said 3.2). Text only; the sound is unchanged.",
   "patch_files": [
     "remaster_engine.py",
     "gui/server.py",
@@ -13,10 +13,10 @@
     "gui/static/style.css",
     "track_map_engine.py"
   ],
-  "release_tag": "v3.3.4",
+  "release_tag": "v3.3.5",
   "files": {
-    "remaster_engine.py": "2926e35072395ce93dfb321771f730cf4b3718291bbd493af61e96dc6bece88e",
-    "gui/server.py": "e12e79082da7d77548a438cdc3f4b2a8af5455c85fbfa60f9757c2515c08f1e1",
+    "remaster_engine.py": "75f003fa03a3d5a650779775eac4f2af74e39ccea7ecebd0394758936c47aab0",
+    "gui/server.py": "2ee071b85ff95ee5a770eb01d1de496b0430d6c870264f05b2899b9aee3ee1dd",
     "gui/static/index.html": "e64212fefc7088f7dbd9dcb324d56330f085a1ed01edcf1561a0d1b35dcf0a52",
     "gui/static/app.js": "0b2f2bcad6921a69696685eaaf53070de9dbc27cfd95ef317276ebfb606ec5b1",
     "gui/static/style.css": "6a9f70aba6dc477b0d41af26c0497fc27bfd7d5e3e0a6acd1cde16ef73e1c0fa",
