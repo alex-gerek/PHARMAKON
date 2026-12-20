@@ -14,6 +14,7 @@ import json
 import os
 import re
 import shutil
+import ssl
 import sys
 import time
 import types
@@ -28,8 +29,8 @@ UPDATE_PUBLIC_KEY_B64 = "xGVv4GtJMLb5ozFQabRgKGbGQ+4f6GXjmgMXMcKbV4Q="
 
 RAW_BASE_URL = "https://raw.githubusercontent.com/alex-gerek/PHARMAKON/master"
 TAG_BASE_URL = "https://raw.githubusercontent.com/alex-gerek/PHARMAKON/v{version}"
-RELEASE_PAGE_URL = "https://github.com/alex-gerek/PHARMAKON/releases/tag/v3.3.0"
-FALLBACK_VERSION = "3.3.0"
+RELEASE_PAGE_URL = "https://github.com/alex-gerek/PHARMAKON/releases/tag/v3.3.3"
+FALLBACK_VERSION = "3.3.3"
 
 _LAST_UPDATE_STATUS = {
     "state": "idle",
@@ -248,6 +249,17 @@ def activate_live_patches(load_server: bool = False) -> bool:
         return False
 
 
+def _ssl_context():
+    """HTTPS trust store for update checks. Python from python.org on macOS ships without
+    system certificates until 'Install Certificates.command' is run, so every check failed
+    there as offline; certifi's bundle (a requirement) works on every platform."""
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except Exception:
+        return ssl.create_default_context()
+
+
 def _fetch_bytes(url: str, timeout: float) -> bytes:
     req = urllib.request.Request(
         url,
@@ -256,7 +268,7 @@ def _fetch_bytes(url: str, timeout: float) -> bytes:
             "Cache-Control": "no-cache",
         },
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    with urllib.request.urlopen(req, timeout=timeout, context=_ssl_context()) as resp:
         if resp.status != 200:
             raise urllib.error.URLError(f"HTTP {resp.status}")
         return resp.read()

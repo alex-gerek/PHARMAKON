@@ -64,3 +64,26 @@ def test_patch_signed_by_release_key_is_mounted(tmp_path, monkeypatch):
             monkeypatch.setattr(m, "remaster_engine", m.remaster_engine)
     assert auto_updater.activate_live_patches() is True
     assert getattr(sys.modules["remaster_engine"], "MARKER", None) == "patched"
+
+
+def test_update_fetch_uses_certifi_trust_store(monkeypatch):
+    """Update checks must not depend on the OS trust store (python.org Python on macOS has none)."""
+    import certifi
+    seen = {}
+
+    class _Resp:
+        status = 200
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self): return b"ok"
+
+    def fake_urlopen(req, timeout=None, context=None):
+        seen["context"] = context
+        return _Resp()
+
+    monkeypatch.setattr(auto_updater.urllib.request, "urlopen", fake_urlopen)
+    assert auto_updater._fetch_bytes("https://example.invalid/VERSION.json", 1.0) == b"ok"
+    ctx = seen["context"]
+    assert ctx is not None and ctx.verify_mode == auto_updater.ssl.CERT_REQUIRED
+    assert ctx.cert_store_stats()["x509_ca"] > 0
+    assert certifi.where()

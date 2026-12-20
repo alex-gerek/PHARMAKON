@@ -60,6 +60,29 @@ jobs:
           PY
           done
 
+      # Manual run after a release: a source copy that says it is older pulls the signed
+      # patch of the latest release from GitHub and mounts it, as on a user's Mac.
+      - name: Signed update from the latest release, running from source
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          set -e
+          tmp=$(mktemp -d)
+          cp auto_updater.py "$tmp/"
+          .venv/bin/python - "$tmp" <<'PY'
+          import json, sys, pathlib
+          d = pathlib.Path(sys.argv[1]); v = json.loads(pathlib.Path("VERSION.json").read_text())
+          v["version"] = "3.0.0"
+          (d / "VERSION.json").write_text(json.dumps(v))
+          PY
+          cd "$tmp"
+          "$GITHUB_WORKSPACE/.venv/bin/python" - <<'PY'
+          import auto_updater as a
+          r = a.install_verified_update(30.0)
+          print({k: r.get(k) for k in ("state", "previous_version", "local_version", "signature_verified", "error")})
+          assert r.get("state") == "updated" and r.get("signature_verified"), r
+          assert a.has_newer_live_patch()
+          PY
+
       - name: Stop the console
         if: always()
         run: |
