@@ -56,7 +56,7 @@ ALLOWED_AUDIO_EXTENSIONS = {".wav", ".mp3", ".flac", ".ogg", ".aiff", ".aif"}
 ALLOWED_UPLOAD_EXTS = {".wav", ".mp3", ".flac", ".ogg", ".zip", ".aiff", ".aif"}
 MAX_UPLOAD_SIZE = 250 * 1024 * 1024  # 250 MB
 
-app = FastAPI(title="PHARMAKON 3.3 Studio Console", version="3.3.0")
+app = FastAPI(title="PHARMAKON 3.3 Studio Console", version="3.3.3")
 
 # Strict CORS: Only local loopback origins
 app.add_middleware(
@@ -98,7 +98,9 @@ async def security_hardening_middleware(request: Request, call_next):
                 or request.cookies.get("pharmakon_session_token")
                 or ""
             )
-            if not req_token or not secrets.compare_digest(req_token.encode("utf-8"), SESSION_TOKEN.encode("utf-8")):
+            if not req_token and _is_legacy_launcher_stop(request):
+                pass
+            elif not req_token or not secrets.compare_digest(req_token.encode("utf-8"), SESSION_TOKEN.encode("utf-8")):
                 return JSONResponse(
                     status_code=401,
                     content={"detail": "Unauthorized: invalid or missing session token"}
@@ -106,6 +108,21 @@ async def security_hardening_middleware(request: Request, call_next):
 
     response = await call_next(request)
     return response
+
+
+def _is_legacy_launcher_stop(request: Request) -> bool:
+    """Stop from a 3.x launcher frozen before 3.3.3 (Pharmakon.exe --stop, Stop_Pharmakon.bat).
+
+    Those launchers POST /api/shutdown without a token, and a live patch updates this file
+    but not the exe, so they would no longer stop the console. Allowed only for a bare
+    Python urllib client: a browser page always sends Origin (and Sec-Fetch-*) on a POST,
+    so no web page can use this path. Loopback Host is already enforced above."""
+    if request.method != "POST" or request.url.path != "/api/shutdown":
+        return False
+    h = request.headers
+    if h.get("Origin") or h.get("Referer") or h.get("Sec-Fetch-Site") or h.get("Sec-Fetch-Mode"):
+        return False
+    return h.get("User-Agent", "").startswith("Python-urllib/")
 
 
 UPLOAD_DIR = PROJECT_DIR / "uploads"
@@ -218,7 +235,7 @@ def browse_native(mode: str = "file"):
 @app.get("/api/system-info")
 def get_system_info():
     demos = [d for d in DEMO_TRACKS if os.path.exists(d["path"])]
-    ver = "3.3.0"
+    ver = "3.3.3"
     if auto_updater is not None:
         try:
             ver = auto_updater.get_active_version_info().get("version", ver)
@@ -255,7 +272,7 @@ def _check_online(timeout: float) -> dict:
 @app.get("/api/update-status")
 async def get_update_status():
     if auto_updater is None:
-        return {"state": "offline", "local_version": "3.3.0", "signature_verified": False}
+        return {"state": "offline", "local_version": "3.3.3", "signature_verified": False}
     cached = auto_updater.get_cached_status()
     if cached.get("state") == "idle":
         return await asyncio.to_thread(_check_online, 2.5)
@@ -266,7 +283,7 @@ async def get_update_status():
 async def check_update():
     """Checks for signed release updates without silent modification."""
     if auto_updater is None:
-        return {"state": "offline", "local_version": "3.3.0", "signature_verified": False}
+        return {"state": "offline", "local_version": "3.3.3", "signature_verified": False}
     return await asyncio.to_thread(_check_online, 4.0)
 
 

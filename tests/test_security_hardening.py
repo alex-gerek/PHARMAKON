@@ -240,6 +240,28 @@ def test_21_shutdown_requires_token():
     assert client.post("/api/shutdown", headers={"X-Session-Token": "wrong"}).status_code == 401
 
 
+def test_21b_frozen_launcher_stop_without_token_only_from_bare_urllib():
+    """Pharmakon.exe from 3.3.2 and older stops the console without a token (live patches
+    replace server.py, not the exe); a browser request (Origin / Sec-Fetch-*) never qualifies."""
+    from starlette.requests import Request as StarletteRequest
+
+    def req(headers, path="/api/shutdown", method="POST"):
+        scope = {"type": "http", "method": method, "path": path, "query_string": b"",
+                 "headers": [(k.lower().encode(), v.encode()) for k, v in headers.items()]}
+        return StarletteRequest(scope)
+
+    from gui.server import _is_legacy_launcher_stop as legacy
+    assert legacy(req({"User-Agent": "Python-urllib/3.11", "Host": "127.0.0.1:7860"}))
+    assert not legacy(req({"User-Agent": "Python-urllib/3.11", "Origin": "http://127.0.0.1:7860"}))
+    assert not legacy(req({"User-Agent": "Python-urllib/3.11", "Sec-Fetch-Site": "same-origin"}))
+    assert not legacy(req({"User-Agent": "Mozilla/5.0"}))
+    assert not legacy(req({"User-Agent": "Python-urllib/3.11"}, path="/api/presets"))
+    assert not legacy(req({"User-Agent": "Python-urllib/3.11"}, method="GET"))
+    # through the app: a browser-like call without a token is still refused
+    r = client.post("/api/shutdown", headers={"User-Agent": "Mozilla/5.0", "Origin": "http://127.0.0.1:7860"})
+    assert r.status_code == 401
+
+
 def test_22_non_ascii_token_is_401_not_500():
     r = client.get("/api/presets", headers={"X-Session-Token": "\u00e9t\u00e9".encode("latin-1")})
     assert r.status_code == 401
