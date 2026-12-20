@@ -2576,7 +2576,7 @@ def generate_track_map_html(track_map, target_path="", audio_sources=None):
     cards_html = "".join(cards_html_list)
 
     return f'''
-    <!-- PHARMAKON 3.2 TRACK INTELLIGENCE MAP -->
+    <!-- PHARMAKON 3.3 TRACK INTELLIGENCE MAP -->
     <div class="track-map-card" id="trackMapRoot">
       <script id="tm-raw-data" type="application/json">{sections_json}</script>
       
@@ -2584,7 +2584,7 @@ def generate_track_map_html(track_map, target_path="", audio_sources=None):
         <div style="display:flex; align-items:center; gap:10px;">
           <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#10b981; box-shadow:0 0 8px #10b981;"></span>
           <div>
-            <div style="font-size:12px; font-weight:800; letter-spacing:1.5px; color:#fff; font-family:monospace;">PHARMAKON 3.2 TRACK INTELLIGENCE MAP</div>
+            <div style="font-size:12px; font-weight:800; letter-spacing:1.5px; color:#fff; font-family:monospace;">PHARMAKON 3.3 TRACK INTELLIGENCE MAP</div>
             <div style="font-size:10px; font-family:monospace; color:#94a3b8; margin-top:2px;">
               TEMPO: <span style="color:#38bdf8;">{bpm:.1f} BPM{alt_txt}</span> &bull; RHYTHM MESH: <span style="color:#fff;">4/4</span> &bull; PHRASE SECTORS: <span style="color:#f59e0b;">{len(sections)}</span> &bull; TOTAL DURATION: <span style="color:#fff;">{dur:.1f}s</span> ({total_kicks} {"KICKS, MIX ESTIMATE" if kicks_est else "KICKS"})
             </div>
@@ -3126,7 +3126,7 @@ def generate_track_map_html(track_map, target_path="", audio_sources=None):
         }}, 100);
       }})();
     </script>
-    <!-- /PHARMAKON 3.2 TRACK INTELLIGENCE MAP -->
+    <!-- /PHARMAKON 3.3 TRACK INTELLIGENCE MAP -->
     '''
 
 def generate_mastering_report_html(track_name, metrics, output_dir, params=None):
@@ -3861,7 +3861,7 @@ def generate_mastering_report_html(track_name, metrics, output_dir, params=None)
   <div class="certificate-card">
     <div class="cert-header">
       <div class="cert-title">
-        <h1>PHARMAKON 3.2 PRO</h1>
+        <h1>PHARMAKON 3.3 PRO</h1>
         <div class="subtitle">MASTERING &amp; SPECTRAL DIAGNOSIS CERTIFICATE</div>
       </div>
       <div class="cert-meta">
