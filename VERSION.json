@@ -1,10 +1,10 @@
 {
   "app": "PHARMAKON",
-  "version": "3.3.3",
+  "version": "3.3.4",
   "build_date": "2026-12-20",
   "channel": "production",
-  "release_url": "https://github.com/alex-gerek/PHARMAKON/releases/tag/v3.3.3",
-  "notes": "PHARMAKON 3.3.3: macOS and Linux run the full console from source; \u0394 is a sample-exact, loudness-matched null (+12 dB monitor boost, WAV at unity); report link and source-verdict fixes; signed-manifest check for live patches and other security fixes. Mastering sound unchanged.",
+  "release_url": "https://github.com/alex-gerek/PHARMAKON/releases/tag/v3.3.4",
+  "notes": "PHARMAKON 3.3.4: the four stems of the split add back to the mix exactly (masks on the simplex); separation quality unchanged on 16 tracks; split-and-master keeps the balance of the original mix.",
   "patch_files": [
     "remaster_engine.py",
     "gui/server.py",
@@ -13,9 +13,9 @@
     "gui/static/style.css",
     "track_map_engine.py"
   ],
-  "release_tag": "v3.3.3",
+  "release_tag": "v3.3.4",
   "files": {
-    "remaster_engine.py": "3ba7f8c537a6d25158adaa45cf5fb3f03024774a5d991a0ce05ac306c4898d7e",
+    "remaster_engine.py": "2926e35072395ce93dfb321771f730cf4b3718291bbd493af61e96dc6bece88e",
     "gui/server.py": "e12e79082da7d77548a438cdc3f4b2a8af5455c85fbfa60f9757c2515c08f1e1",
     "gui/static/index.html": "e64212fefc7088f7dbd9dcb324d56330f085a1ed01edcf1561a0d1b35dcf0a52",
     "gui/static/app.js": "0b2f2bcad6921a69696685eaaf53070de9dbc27cfd95ef317276ebfb606ec5b1",
