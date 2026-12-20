@@ -7,8 +7,8 @@
 ### Created by Lex Gerek // Abbey Road 1974 × Blade Runner 2049
 
 <p align="center">
-  <a href="https://github.com/alex-gerek/PHARMAKON/releases/download/v3.3.2/PHARMAKON_v3.3.2_Windows_Portable.zip">
-    <img src="https://raw.githubusercontent.com/alex-gerek/PHARMAKON/240ff270b0080f9c997357a04352826fd6f40459/assets/badges/btn_download_v3.svg" alt="Download Windows Portable v3.3.2">
+  <a href="https://github.com/alex-gerek/PHARMAKON/releases/download/v3.3.3/PHARMAKON_v3.3.3_Windows_Portable.zip">
+    <img src="https://raw.githubusercontent.com/alex-gerek/PHARMAKON/511e7a3ca3edfd7a2989ea81f29a55b73ecf1117/assets/badges/btn_download_v3.svg" alt="Download Windows Portable v3.3.3">
   </a>
   &nbsp;
   <a href="https://github.com/alex-gerek/PHARMAKON/releases/download/v2.0.3/PHARMAKON_v2.0.3_Windows_Portable.zip">
@@ -40,7 +40,7 @@ Everything runs locally on your computer: a portable build for Windows, and from
 <p align="center"><sub>The report for the same demo inside the app (MASTERING REPORT button): diagnosis, treatment, track map and spectrum, with PNG export and the full HTML report one click away.</sub></p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/alex-gerek/PHARMAKON/240ff270b0080f9c997357a04352826fd6f40459/assets/badges/badge_version_3.svg" alt="Version 3.3.2">
+  <img src="https://raw.githubusercontent.com/alex-gerek/PHARMAKON/511e7a3ca3edfd7a2989ea81f29a55b73ecf1117/assets/badges/badge_version_3.svg" alt="Version 3.3.3">
   <img src="assets/badges/badge_track_map.svg" alt="Track Map">
   <img src="assets/badges/badge_sub_sync.svg" alt="Sub-Sync">
   <img src="assets/badges/badge_true_peak.svg" alt="True Peak Guard">
@@ -60,7 +60,7 @@ Everything runs locally on your computer: a portable build for Windows, and from
 ## 1. Why PHARMAKON: The Anatomy of "AI Poison"
 
 > 📺 **Official Studio Walkthrough (A/B & Delta Tests):**  
-> [**Watch Video on X: Treating Generative Audio: Pure Mathematical DSP**](https://x.com/LexGerek/status/2116217723654955252?a=MI6yI7pf75A6ecEz4HM&s=20) *(recorded with PHARMAKON 2.0; the current version is 3.3.2)*
+> [**Watch Video on X: Treating Generative Audio: Pure Mathematical DSP**](https://x.com/LexGerek/status/2116217723654955252?a=MI6yI7pf75A6ecEz4HM&s=20) *(recorded with PHARMAKON 2.0; the current version is 3.3.3)*
 
 > **Pharmakon** *(Ancient Greek: φάρμακον)* — an ancient philosophical paradox denoting simultaneously **poison**, **remedy**, and **antidote**.
 
@@ -253,7 +253,7 @@ If your production demands surgically isolated acapellas free of centered guitar
 > **No Python, no command-line, no compilers, no external libraries required.**
 
 1. **Download & Extract:**  
-   Download **[PHARMAKON_v3.3.2_Windows_Portable.zip](https://github.com/alex-gerek/PHARMAKON/releases/download/v3.3.2/PHARMAKON_v3.3.2_Windows_Portable.zip)** (80 MB). All versions are on the [Releases page](https://github.com/alex-gerek/PHARMAKON/releases); the frozen 2.0 line stays available as v2.0.3.  
+   Download **[PHARMAKON_v3.3.3_Windows_Portable.zip](https://github.com/alex-gerek/PHARMAKON/releases/download/v3.3.3/PHARMAKON_v3.3.3_Windows_Portable.zip)** (80 MB). All versions are on the [Releases page](https://github.com/alex-gerek/PHARMAKON/releases); the frozen 2.0 line stays available as v2.0.3.  
    > *Important:* Right-click the downloaded `.zip` file and select **"Extract All..."** into a folder of your choice (e.g. `Downloads`, `Desktop`, or `C:\PHARMAKON`). Running directly from inside an unextracted zip runs in a temporary cache.
 
 2. **Choose your installation method:**
@@ -276,7 +276,7 @@ If your production demands surgically isolated acapellas free of centered guitar
      - To cleanly stop the background engine when finished, double-click **`Stop_Pharmakon.bat`**.
 
 3. **🔄 Smart Online Auto-Update (`AUTO-SYNC`):**  
-   - On launch (or when clicking the header **`AUTO-SYNC v3.3.2`** status pill, which shows your installed version), PHARMAKON checks the Ed25519-signed GitHub `VERSION.json` for verified DSP & UI patches, syntax-validates them atomically into `_live_patches/`, and hot-mounts updates on the fly.  
+   - On launch (or when clicking the header **`AUTO-SYNC v3.3.3`** status pill, which shows your installed version), PHARMAKON checks the Ed25519-signed GitHub `VERSION.json` for verified DSP & UI patches, syntax-validates them atomically into `_live_patches/`, and hot-mounts updates on the fly.  
    - **100% Offline Ready:** Remains completely standalone and functional with zero internet connection.
 
 ---
@@ -327,15 +327,17 @@ The repository keeps only the five demo files the app offers (`demo_audio/`, abo
 
 There is no packaged app for macOS or Linux; PHARMAKON runs from source with the full studio console. You need Python 3.9+ (macOS: [python.org](https://www.python.org/downloads/macos/) or `brew install python`; Linux: `python3` and `python3-venv`).
 
+Download **[PHARMAKON_v3.3.3_macOS_Linux.zip](https://github.com/alex-gerek/PHARMAKON/releases/download/v3.3.3/PHARMAKON_v3.3.3_macOS_Linux.zip)** (34 MB) and unzip it. In Terminal type `cd ` (with a space), drag the unzipped `PHARMAKON` folder into the window, press Enter, then run the script. Or clone the repository:
+
 ```bash
-git clone https://github.com/alex-gerek/PHARMAKON.git
+git clone https://github.com/alex-gerek/PHARMAKON.git   # or the unzipped release folder
 cd PHARMAKON
 bash scripts/run_mac_linux.sh          # opens the console in your browser
 bash scripts/run_mac_linux.sh --stop   # stops it
 bash scripts/run_mac_linux.sh "My Track.wav"   # command-line mastering of a file or stems folder
 ```
 
-The first start creates a private Python environment in `PHARMAKON/.venv` (nothing is installed system-wide). On macOS you can also double-click `scripts/PHARMAKON.command` (the first time: right-click → Open). File dialogs use the system pickers on macOS; on Linux they need `python3-tk` or `zenity`, otherwise paste the path or drag the file in.
+The first start creates a private Python environment in `PHARMAKON/.venv` (nothing is installed system-wide). Signed updates arrive through the same built-in updater as on Windows. On macOS you can also double-click `scripts/PHARMAKON.command` (the first time: right-click → Open). File dialogs use the system pickers on macOS; on Linux they need `python3-tk` or `zenity`, otherwise paste the path or drag the file in.
 
 Every push is checked on macOS and Ubuntu by GitHub Actions: the full test suite, then this script starts the console and masters both bundled demos through the same API the browser uses (Demo 1 gives the same −0.46 dBTP / −11.54 LUFS as on Windows). Real-world reports from Mac and Linux users are welcome in Issues.
 
