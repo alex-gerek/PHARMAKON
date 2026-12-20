@@ -15,8 +15,8 @@
     <img src="assets/badges/btn_download_v2.svg" alt="Download Legacy v2.0.3">
   </a>
   &nbsp;
-  <a href="https://x.com/LexGerek/status/2116217723654955252?a=MI6yI7pf75A6ecEz4HM&s=20" target="_blank">
-    <img src="assets/badges/btn_watch_x.svg" alt="Watch Studio Walkthrough">
+  <a href="https://x.com/LexGerek/status/2134647580080365764" target="_blank">
+    <img src="assets/badges/btn_watch_x.svg" alt="Watch the 3.3.4 demo video on X">
   </a>
   &nbsp;
   <a href="https://github.com/alex-gerek/PHARMAKON/archive/refs/heads/master.zip">
@@ -59,8 +59,9 @@ Everything runs locally on your computer: a portable build for Windows, and from
 
 ## 1. Why PHARMAKON: The Anatomy of "AI Poison"
 
-> 📺 **Official Studio Walkthrough (A/B & Delta Tests):**  
-> [**Watch Video on X: Treating Generative Audio: Pure Mathematical DSP**](https://x.com/LexGerek/status/2116217723654955252?a=MI6yI7pf75A6ecEz4HM&s=20) *(recorded with PHARMAKON 2.0; the current version is 3.3.4)*
+> 📺 **Demo video, PHARMAKON 3.3.4 (38 s: raw → master → Δ delta → report):**  
+> [**Watch on X**](https://x.com/LexGerek/status/2134647580080365764)  
+> Earlier walkthrough, recorded with PHARMAKON 2.0: [Treating Generative Audio: Pure Mathematical DSP](https://x.com/LexGerek/status/2116217723654955252)
 
 > **Pharmakon** *(Ancient Greek: φάρμακον)* — an ancient philosophical paradox denoting simultaneously **poison**, **remedy**, and **antidote**.
 
