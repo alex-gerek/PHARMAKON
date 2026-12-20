@@ -24,6 +24,7 @@ DOCS = ["docs/AI_AUDIO_RESTORATION_WORKFLOW.md", "docs/DEV_NOTE_MATH_AUDIT_FIXES
         "docs/PHARMAKON_3_ARCHITECTURAL_GUIDE.md", "README.md", "docs/releases/RELEASE_NOTES_3.2.0.md",
         "docs/releases/RELEASE_NOTES_3.3.0.md", "docs/releases/RELEASE_NOTES_3.3.1.md",
         "docs/releases/RELEASE_NOTES_3.3.2.md", "docs/releases/RELEASE_NOTES_3.3.3.md", "docs/releases/RELEASE_NOTES_3.3.4.md",
+        "docs/releases/RELEASE_NOTES_3.3.5.md",
         "docs/STEM_MASTERING_GUIDE.md"]   # repo paths; shipped flat in docs/
 
 
